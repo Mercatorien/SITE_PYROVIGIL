@@ -4,10 +4,10 @@
     <section class="section pb-4 sm:pb-6">
       <div class="container-x max-w-3xl" v-reveal>
         <p class="eyebrow mb-3">— Notre réponse</p>
-        <h2 class="h-section">Cinq modules pour piloter vos OLD, du bureau au terrain</h2>
+        <h2 class="h-section">Neuf modules pour piloter vos OLD, du bureau au terrain — et jusqu'au citoyen</h2>
         <p class="mt-5 text-brand-mid leading-relaxed">
           PyrOLD.fr calcule et cartographie les OLD de façon homogène et rejouable, paramétrée selon les
-          arrêtés préfectoraux en vigueur — puis vous donne les outils pour agir.
+          arrêtés préfectoraux en vigueur — puis vous donne les outils pour agir : courriers, pré-diagnostic de conformité, photos géolocalisées, information des citoyens.
         </p>
       </div>
     </section>
@@ -227,77 +227,162 @@
           </div>
         </div>
 
-        <!-- Frise interactive de la procédure (avec bifurcation) -->
+        <!-- Frise chronologique : courriers et contrôles (même chaîne que la fiche parcelle de PyrOLD) -->
         <div class="mt-16" v-reveal>
-          <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid mb-5">La procédure, pas à pas</p>
-          <div class="frise-scroll flex items-stretch gap-1.5 overflow-x-auto pb-3">
-            <!-- Linéaire : 1 → 2 → 3 -->
-            <template v-for="i in [0, 1, 2]" :key="i">
-              <button type="button" @mouseenter="stepIdx = i" @focus="stepIdx = i" @click="stepIdx = i" class="chip self-center" :class="chipCls(i)" :style="chipStyle(i)">
-                <span class="chip-n" :class="stepIdx === i ? 'text-white/75' : 'text-brand-ink/70'">Étape {{ statuts[i].n }}</span>
-                <span class="chip-l" :class="stepIdx === i ? 'text-white' : 'text-brand-dark'">{{ statuts[i].label }}</span>
-              </button>
-              <div v-if="i < 2" class="arrow self-center">→</div>
-            </template>
-            <div class="arrow self-center">→</div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid mb-6">Courriers et contrôles, étape par étape</p>
+          <ol class="relative max-w-3xl">
+            <li v-for="(e, i) in chaine" :key="e.titre" class="relative pl-14 pb-8 last:pb-0">
+              <!-- trait vertical -->
+              <span v-if="i < chaine.length - 1" class="absolute left-[15px] top-8 bottom-0 w-0.5 bg-brand-dark/15"></span>
+              <!-- pastille : pleine pour l'étape en cours, creuse pour les suivantes -->
+              <span class="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center"
+                :class="i === 0 ? 'bg-brand-orange' : 'bg-white border-2 border-brand-dark/20'">
+                <span v-if="i === 0" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+              </span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <h4 class="font-display text-lg leading-tight" :class="i === 0 ? 'font-bold text-brand-dark' : 'font-semibold text-brand-dark/80'">{{ e.titre }}</h4>
+                <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls[e.tag]">{{ e.tag }}</span>
+              </div>
+              <p v-if="e.info" class="mt-1.5 text-brand-mid leading-relaxed">{{ e.info }}</p>
+              <p v-if="e.courrier" class="mt-2 flex flex-wrap items-center gap-2.5 text-brand-mid">
+                <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls.courrier">courrier</span>{{ e.courrier }}
+              </p>
 
-            <!-- Barre de synchronisation (fork) -->
-            <div class="syncbar" aria-hidden="true"></div>
-
-            <!-- Deux branches entre les barres -->
-            <div class="flex-none flex flex-col justify-center gap-5 py-1">
-              <!-- Haut : → Autorisation ──────────► (flèche longue) -->
-              <div class="flex items-center gap-2">
-                <div class="arrow">→</div>
-                <button type="button" @mouseenter="stepIdx = 3" @focus="stepIdx = 3" @click="stepIdx = 3" class="chip" :class="chipCls(3)" :style="chipStyle(3)">
-                  <span class="chip-n" :class="stepIdx === 3 ? 'text-white/75' : 'text-brand-ink/70'">Si accord</span>
-                  <span class="chip-l" :class="stepIdx === 3 ? 'text-white' : 'text-brand-dark'">{{ statuts[3].label }}</span>
-                </button>
-                <div class="flex-1 flex items-center min-w-[2.5rem]">
-                  <span class="flex-1 conn-line"></span>
-                  <span class="conn-head"></span>
+              <!-- Étape 1 dépliée : génération et suivi des envois, propriétaire par propriétaire (exemple fictif) -->
+              <div v-if="i === 0" class="mt-4 space-y-3">
+                <span class="inline-block border border-brand-dark/15 rounded-lg px-4 py-2 text-sm text-brand-dark bg-white">Générer : Information (A) (.docx)</span>
+                <div v-for="o in proprietairesExemple" :key="o" class="flex flex-wrap items-center justify-between gap-3 border border-brand-dark/10 rounded-lg bg-white px-4 py-3">
+                  <div>
+                    <p class="text-sm text-brand-dark">{{ o }}</p>
+                    <span class="mt-2 inline-flex items-center gap-2 border-2 border-brand-dark/20 rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-dark">À envoyer
+                      <svg class="w-3.5 h-3.5 text-brand-mid" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </span>
+                  </div>
+                  <span class="border border-brand-dark/15 rounded-lg px-3 py-1.5 text-sm text-brand-dark">Télécharger</span>
                 </div>
+                <div class="space-y-1.5 text-sm text-brand-dark">
+                  <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-brand-orange flex items-center justify-center"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Marquer « envoyé » après le téléchargement</p>
+                  <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-brand-orange flex items-center justify-center"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Choisir les dates avant de générer</p>
+                </div>
+                <p class="font-mono text-[11px] text-brand-mid">Exemple illustratif — propriétaires fictifs.</p>
               </div>
-              <!-- Bas : → Refus (transfert) → Contrôle → Saisine préfet → -->
-              <div class="flex items-center gap-2">
-                <div class="arrow">→</div>
-                <button type="button" @mouseenter="stepIdx = 4" @focus="stepIdx = 4" @click="stepIdx = 4" class="chip" :class="chipCls(4)" :style="chipStyle(4)">
-                  <span class="chip-n" :class="stepIdx === 4 ? 'text-white/75' : 'text-brand-ink/70'">Si refus / silence</span>
-                  <span class="chip-l" :class="stepIdx === 4 ? 'text-white' : 'text-brand-dark'">{{ statuts[4].label }}</span>
-                </button>
-                <div class="arrow">→</div>
-                <button type="button" @mouseenter="stepIdx = 5" @focus="stepIdx = 5" @click="stepIdx = 5" class="chip" :class="chipCls(5)" :style="chipStyle(5)">
-                  <span class="chip-n" :class="stepIdx === 5 ? 'text-white/75' : 'text-brand-ink/70'">Étape {{ statuts[5].n }}</span>
-                  <span class="chip-l" :class="stepIdx === 5 ? 'text-white' : 'text-brand-dark'">{{ statuts[5].label }}</span>
-                </button>
-                <div class="arrow">→</div>
-                <button type="button" @mouseenter="stepIdx = 6" @focus="stepIdx = 6" @click="stepIdx = 6" class="chip" :class="chipCls(6)" :style="chipStyle(6)">
-                  <span class="chip-n" :class="stepIdx === 6 ? 'text-white/75' : 'text-brand-ink/70'">Si non conforme</span>
-                  <span class="chip-l" :class="stepIdx === 6 ? 'text-white' : 'text-brand-dark'">{{ statuts[6].label }}</span>
-                </button>
-                <div class="arrow">→</div>
-              </div>
-            </div>
+            </li>
+          </ol>
 
-            <!-- Barre de synchronisation (join) -->
-            <div class="syncbar" aria-hidden="true"></div>
-
-            <div class="arrow self-center">→</div>
-            <button type="button" @mouseenter="stepIdx = 7" @focus="stepIdx = 7" @click="stepIdx = 7" class="chip self-center" :class="chipCls(7)" :style="chipStyle(7)">
-              <span class="chip-n" :class="stepIdx === 7 ? 'text-white/75' : 'text-brand-ink/70'">Étape {{ statuts[7].n }}</span>
-              <span class="chip-l" :class="stepIdx === 7 ? 'text-white' : 'text-brand-dark'">{{ statuts[7].label }}</span>
-            </button>
-          </div>
-          <!-- Description de l'étape active -->
-          <div class="mt-5 flex items-start gap-3 bg-white border border-brand-dark/10 rounded-md p-5">
-            <span class="mt-1 w-3 h-3 rounded-full flex-none" :style="{ background: statuts[stepIdx].color }"></span>
-            <p class="text-brand-dark leading-relaxed">{{ statuts[stepIdx].desc }}</p>
-          </div>
           <!-- Alertes de délai -->
           <div class="mt-5 grid sm:grid-cols-2 gap-3">
             <div v-for="a in alertes" :key="a" class="flex items-center gap-2.5 bg-brand-orange/5 border border-dashed border-brand-orange/40 rounded-md px-4 py-3">
               <svg class="w-4 h-4 text-brand-orange flex-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4l2.5 1.5"/></svg>
               <p class="font-mono text-[11px] text-brand-dark">{{ a }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · PRÉ-DIAGNOSTIC DE CONFORMITÉ -->
+    <section id="prediagnostic" class="section overflow-hidden">
+      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5" v-reveal>
+          <p class="eyebrow mb-3">07 — Pré-diagnostic de conformité</p>
+          <h3 class="h-section">Savoir où contrôler en premier, depuis le ciel</h3>
+          <ul class="mt-7 space-y-3.5">
+            <li v-for="p in prediag.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
+            </li>
+          </ul>
+          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+            <li v-for="b in prediag.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
+          </ul></div>
+          <p class="mt-5 font-mono text-[11px] text-brand-mid">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
+        </div>
+        <div class="lg:col-span-7" v-reveal="100">
+          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white p-6 sm:p-8">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Écart apparent à la conformité — par parcelle</p>
+            <div class="mt-5 flex h-9 rounded overflow-hidden">
+              <span v-for="k in classesPrediag" :key="k.c" class="flex-1" :style="{ background: k.c }"></span>
+            </div>
+            <div class="mt-2 flex justify-between font-mono text-[11px] text-brand-mid">
+              <span>{{ classesPrediag[0].l }}</span><span>{{ classesPrediag[4].l }}</span>
+            </div>
+            <div class="mt-7 grid sm:grid-cols-3 gap-4">
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">5 classes</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">d'effectifs égaux, propres à chaque commune.</p></div>
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Strate arborée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">analysée sur images satellite SPOT 6/7.</p></div>
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Liste priorisée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">des parcelles à contrôler, du plus au moins éloigné.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · PHOTOS GÉOLOCALISÉES -->
+    <section id="photos" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
+      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-7 order-last lg:order-first" v-reveal="100">
+          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+            <svg viewBox="0 0 640 360" class="w-full block" role="img" aria-label="Carte avec des photos géolocalisées numérotées, rattachées à des parcelles">
+              <rect width="640" height="360" fill="#F4F1EA"/>
+              <g fill="none" stroke="#1B2A3B" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 3">
+                <path d="M40 60 L250 40 L290 150 L70 190 Z"/><path d="M290 150 L250 40 L470 30 L520 140 Z"/>
+                <path d="M70 190 L290 150 L330 300 L90 330 Z"/><path d="M290 150 L520 140 L570 290 L330 300 Z"/>
+              </g>
+              <path d="M70 190 L290 150 L330 300 L90 330 Z" fill="#E8651A" fill-opacity=".22" stroke="#E8651A" stroke-width="1.6"/>
+              <g v-for="(pt, i) in [[150, 240], [230, 200], [280, 270]]" :key="i">
+                <circle :cx="pt[0]" :cy="pt[1]" r="9" fill="#fff" stroke="#1B2A3B" stroke-width="3"/>
+                <text :x="pt[0] + 14" :y="pt[1] - 10" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#1B2A3B">{{ i + 1 }}</text>
+              </g>
+              <g transform="translate(400 90)">
+                <rect width="190" height="84" rx="4" fill="#fff" stroke="#1B2A3B" stroke-opacity=".2"/>
+                <rect x="10" y="10" width="64" height="64" rx="3" fill="#2E9E3A" fill-opacity=".25"/>
+                <circle cx="22" cy="22" r="9" fill="#1B2A3B"/><text x="22" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#fff">1</text>
+                <text x="84" y="32" font-family="Lato, sans-serif" font-size="12" font-weight="700" fill="#1B2A3B">Avant travaux</text>
+                <text x="84" y="50" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b">Date · heure · GPS</text>
+                <text x="84" y="66" font-family="Lato, sans-serif" font-size="11" fill="#6b6b6b">Commentaire…</text>
+              </g>
+            </svg>
+            <p class="px-5 py-3 font-mono text-[11px] text-brand-mid border-t border-brand-dark/10">Schéma illustratif — chaque point de la carte correspond à une photo numérotée dans la fiche.</p>
+          </div>
+        </div>
+        <div class="lg:col-span-5" v-reveal>
+          <p class="eyebrow mb-3">08 — Photos géolocalisées</p>
+          <h3 class="h-section">Une preuve datée et localisée, prise sur le terrain</h3>
+          <ul class="mt-7 space-y-3.5">
+            <li v-for="p in photos.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
+            </li>
+          </ul>
+          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+            <li v-for="b in photos.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · MODE CITOYEN -->
+    <section id="citoyen" class="section overflow-hidden">
+      <div class="container-x">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5" v-reveal>
+            <p class="eyebrow mb-3">09 — Mode citoyen</p>
+            <h3 class="h-section">Des habitants informés, une implication mesurée</h3>
+            <ul class="mt-7 space-y-3.5">
+              <li v-for="p in citoyen.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
+              </li>
+            </ul>
+            <div class="mt-7 border-l-2 border-brand-orange bg-brand-orange/5 px-5 py-4">
+              <p class="font-display font-bold text-brand-dark">On mesure les connexions des citoyens</p>
+              <p class="mt-1.5 text-brand-mid leading-relaxed">Les consultations en mode citoyen sont comptabilisées : vous savez si les habitants se saisissent de la démarche, et vous pouvez adapter votre communication.</p>
+            </div>
+            <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+              <li v-for="b in citoyen.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
+            </ul></div>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10" v-reveal="100">
+            <div v-for="e in etapesCitoyen" :key="e.n" class="bg-white p-6">
+              <span class="idx">{{ e.n.padStart(2, '0') }}</span>
+              <h4 class="mt-3 font-display font-bold text-brand-dark">{{ e.t }}</h4>
+              <p class="mt-2 text-sm text-brand-mid leading-relaxed">{{ e.d }}</p>
             </div>
           </div>
         </div>
@@ -316,6 +401,9 @@ const nav = [
   { id: 'terrain', num: '04', short: 'Terrain' },
   { id: 'fiches', num: '05', short: 'Fiches PDF' },
   { id: 'courriers', num: '06', short: 'Courriers' },
+  { id: 'prediagnostic', num: '07', short: 'Pré-diagnostic' },
+  { id: 'photos', num: '08', short: 'Photos' },
+  { id: 'citoyen', num: '09', short: 'Citoyens' },
 ]
 
 const carte = {
@@ -356,6 +444,7 @@ const terrain = {
     'Application pensée pour le mobile et la tablette, avec géolocalisation GPS en temps réel.',
     'Consultation des OLD et saisie directe du statut sur site.',
     'Géo-notes et observations synchronisées dans le cloud en temps réel.',
+    'Fonctionne aussi hors réseau : les saisies sont mises en attente puis synchronisées au retour de la couverture.',
   ],
   besoin: ['Faire le lien entre le bureau et le terrain — sans aucune ressaisie.'],
 }
@@ -372,9 +461,11 @@ const fiches = {
 }
 const courriers = {
   points: [
-    'Génère automatiquement les courriers Word à partir des données SIG (parcelle, surface, axe, PR).',
-    'Suit l\'avancement de chaque dossier via des statuts de procédure horodatés.',
-    'Alerte quand un délai est dépassé, et colorise la carte selon l\'avancement.',
+    'Génère automatiquement les courriers Word à partir des données SIG (parcelle, surface, axe, PR), sur les modèles habillés aux couleurs de la mairie.',
+    'La fiche PDF de la parcelle, avec son plan, est jointe automatiquement au courrier.',
+    'Courriers aux voisins : le détail est suivi parcelle par parcelle et propriétaire par propriétaire, du courrier d\'information jusqu\'à la mise en demeure.',
+    'Suit l\'avancement de chaque dossier via des statuts de procédure horodatés, de l\'information à la saisine du préfet.',
+    'Alerte quand un délai est dépassé, et colorise la carte « Suivi des courriers » selon l\'étape atteinte par chaque parcelle génératrice.',
     'Export Excel du suivi complet.',
   ],
   besoin: [
@@ -383,6 +474,54 @@ const courriers = {
   ],
 }
 
+const prediag = {
+  points: [
+    'Pré-diagnostic satellite de la conformité des OLD sur la strate arborée, à partir d\'images SPOT 6/7.',
+    'Pour chaque zone OLD et chaque parcelle : un pourcentage d\'écart apparent par rapport à la conformité.',
+    'Carte en cinq classes d\'effectifs égaux (du vert au bordeaux) : on voit quelles parcelles sont les plus et les moins éloignées de la conformité, les unes par rapport aux autres.',
+    'Liste des contrôles classée par écart apparent décroissant : on commence par les parcelles bâties les plus à risque.',
+  ],
+  besoin: [
+    'Prioriser les contrôles de terrain au lieu de visiter toutes les parcelles.',
+    'Gagner du temps et concentrer les moyens de la commune là où l\'enjeu est le plus fort.',
+  ],
+}
+const photos = {
+  points: [
+    'Photos prises sur le terrain depuis le mobile ou la tablette, avec position GPS, date et heure, et un commentaire.',
+    'Jusqu\'à cinq photos par relevé, automatiquement compressées.',
+    'Affichées sur la carte, et rattachées à la parcelle ou au tronçon de route concerné : la fiche liste les photos prises à proximité.',
+    'Prises hors réseau, elles sont envoyées dès que la couverture revient. Dans l\'espace gestionnaires de pylônes, elles sont classées avant / après travaux par strate.',
+  ],
+  besoin: [
+    'Conserver une preuve datée et localisée de l\'état du terrain avant et après débroussaillement.',
+    'Faire remonter les observations des agents sans ressaisie ni photos perdues dans une messagerie.',
+  ],
+}
+const citoyen = {
+  points: [
+    'Chaque propriétaire accède à sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse.',
+    'Il voit ses obligations, la zone concernée, le zonage et les routes alentour, dans une version claire du mode Parcelle.',
+    'Une parcelle sans OLD le dit explicitement, pour éviter les inquiétudes inutiles.',
+  ],
+  besoin: [
+    'Informer sans surcharger les agents : les habitants consultent eux-mêmes leurs obligations.',
+    'Mesurer l\'implication des citoyens dans la démarche, grâce au comptage de leurs connexions.',
+  ],
+}
+const etapesCitoyen = [
+  { n: '1', t: 'Un accès simple', d: 'QR code de la fiche, lien direct dans le courrier, ou recherche par adresse.' },
+  { n: '2', t: 'Sa parcelle, sans compte', d: 'Ses obligations, la zone OLD, le zonage et les routes, en mode citoyen.' },
+  { n: '3', t: 'Une connexion comptabilisée', d: 'Chaque consultation est mesurée : la commune sait si les citoyens s\'impliquent.' },
+]
+const classesPrediag = [
+  { c: '#1a9850', l: 'Proche de la conformité' },
+  { c: '#fee08b', l: '' },
+  { c: '#fc8d59', l: '' },
+  { c: '#d73027', l: '' },
+  { c: '#a50026', l: 'Éloigné de la conformité' },
+]
+
 // Carrousel courriers
 const courrierSlides = [
   { src: '/img/pyrold-showcase-5.webp', label: 'Suivi des courriers — avancement & export' },
@@ -390,20 +529,24 @@ const courrierSlides = [
   { src: '/img/pyrold-courrier-b.webp', label: 'Dossier : génération des courriers & historique' },
 ]
 
-// Frise procédure (bifurcation)
-const statuts = [
-  { n: '1', label: 'À traiter', color: '#8a94a3', desc: 'Dossier identifié dans PyrOLD.Fr, aucun courrier encore envoyé.' },
-  { n: '2', label: 'Courrier 1 — Information', color: '#3b82c4', desc: 'Information du propriétaire riverain concerné par l\'OLD.' },
-  { n: '3', label: 'Courrier 2 — LRAR', color: '#E8651A', desc: 'Demande d\'autorisation d\'accès au foncier, en lettre recommandée avec accusé de réception.' },
-  { n: '4', label: 'Autorisation', color: '#2E9E3A', desc: 'Le propriétaire autorise l\'accès : le débroussaillement est réalisé par la parcelle génératrice, puis le projet est clos.' },
-  { n: '4b', label: 'Transfert de responsabilité', color: '#c0392b', desc: 'Le propriétaire refuse l\'accès (ou ne répond pas) : la responsabilité du débroussaillement lui est transférée — c\'est désormais à lui de débroussailler sa portion, à sa charge.' },
-  { n: '5', label: 'Contrôle sur site', color: '#b8860b', desc: 'Contrôle de terrain : vérification que le propriétaire a bien exécuté le débroussaillement mis à sa charge.' },
-  { n: '6', label: 'Saisine préfet', color: '#7d3c98', desc: 'En cas de non-conformité constatée lors du contrôle, saisine du préfet (DDT / DDTM), qui peut ordonner le débroussaillement d\'office.' },
-  { n: '7', label: 'Projet clos', color: '#1B2A3B', desc: 'Procédure terminée et archivée, avec son historique horodaté — preuve de la démarche.' },
+// Frise courriers et contrôles (chaîne de la fiche parcelle)
+const chaine = [
+  { titre: 'Information du propriétaire (A)', tag: 'courrier', info: '0 propriétaire sur 4 informé' },
+  { titre: 'À contrôler', tag: 'à planifier' },
+  { titre: 'Contrôlé une première fois', tag: 'contrôle', courrier: 'Avis de passage (D) · 0 envoyé sur 4' },
+  { titre: 'Contrôlé une seconde fois', tag: 'contrôle' },
+  { titre: 'Mise en demeure', tag: 'procédure', courrier: 'Mise en demeure (E1) · 0 envoyé sur 4' },
+  { titre: 'Constat du maire', tag: 'constat', info: 'Obligatoire avant les travaux d\'office : au moins un mois après la mise en demeure (R. 134-5).' },
+  { titre: 'Travaux d\'office', tag: 'procédure', courrier: 'Exécution d\'office (G) · 0 envoyé sur 4' },
 ]
-const stepIdx = ref(0)
-const chipCls = (i) => stepIdx.value === i ? 'border-transparent text-white shadow-lg' : 'bg-white border-brand-dark/10 hover:border-brand-dark/25'
-const chipStyle = (i) => stepIdx.value === i ? { background: statuts[i].color } : {}
+const tagCls = {
+  courrier: 'bg-brand-orange/15 text-brand-orange-deep',
+  contrôle: 'bg-brand-dark/[0.07] text-brand-dark/75',
+  procédure: 'bg-brand-dark/[0.07] text-brand-dark/75',
+  constat: 'bg-brand-dark/[0.07] text-brand-dark/75',
+  'à planifier': 'bg-brand-dark/[0.07] text-brand-dark/75',
+}
+const proprietairesExemple = ['Propriétaire 1 — Usufruitier', 'Propriétaire 2 — Usufruitier', 'Propriétaire 3 — Nu-propriétaire', 'Propriétaire 4 — Nu-propriétaire']
 const alertes = [
   '60 j sans réponse au courrier 1 → relance en LRAR',
   '30 j sans réponse du propriétaire → refus tacite : transfert de responsabilité',
@@ -469,32 +612,4 @@ onBeforeUnmount(() => { io && io.disconnect() })
 /* Barre navigateur */
 .chrome { height: 2.25rem; background: #1B2A3B; display: flex; align-items: center; gap: .375rem; padding: 0 1rem; }
 .chrome > span:not(.ml-3) { width: .625rem; height: .625rem; border-radius: 9999px; background: rgba(255,255,255,.25); }
-
-/* Frise procédure — puces */
-.chip { flex: none; width: 8rem; text-align: left; padding: .625rem .625rem; border-radius: .375rem; border-width: 1px; transition: all .2s; }
-.chip-n { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-.chip-l { display: block; margin-top: .25rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .875rem; line-height: 1.2; }
-.arrow { flex: none; align-self: center; color: rgba(27,42,59,.45); font-family: 'IBM Plex Mono', monospace; }
-/* Barres de synchronisation (fork / join) — style diagramme d'activité */
-.syncbar { flex: none; width: 6px; min-height: 2.5rem; align-self: stretch; background: #E8651A; border-radius: 3px; }
-/* Connecteur long (Autorisation → barre join) : trait + pointe alignés */
-.conn-line { height: 1.5px; background: rgba(27, 42, 59, .35); }
-.conn-head { flex: none; width: 0; height: 0; margin-left: -1px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 7px solid rgba(27, 42, 59, .45); }
-/* Frise : barre de défilement fine et discrète (affichée uniquement si la frise
-   déborde sur écran étroit → l'étape finale reste toujours atteignable). */
-.frise-scroll { scrollbar-width: thin; scrollbar-color: rgba(232,101,26,.55) transparent; }
-.frise-scroll::-webkit-scrollbar { height: 6px; }
-.frise-scroll::-webkit-scrollbar-thumb { background: rgba(232,101,26,.55); border-radius: 3px; }
-.frise-scroll::-webkit-scrollbar-track { background: transparent; }
-
-/* Schéma parcelle : fondu sur les bords pour se fondre dans la page */
-.pyrold-parc-img {
-  -webkit-mask-image: radial-gradient(78% 78% at 50% 48%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(78% 78% at 50% 48%, #000 58%, transparent 100%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-hint { animation: bob 1.6s ease-in-out infinite; }
-}
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 </style>

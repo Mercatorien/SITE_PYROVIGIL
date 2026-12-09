@@ -2,7 +2,7 @@
   <div>
     <PageHero eyebrow="PyrOLD.fr — notre plateforme" idx="03"
       title="Piloter simplement vos Obligations Légales de Débroussaillement"
-      intro="Une plateforme qui calcule, cartographie et pilote les OLD de façon reproductible — du territoire communal à la parcelle, jusqu'au terrain.">
+      intro="Une plateforme qui calcule, cartographie et pilote les OLD de façon reproductible — du territoire communal à la parcelle, jusqu'au terrain et jusqu'aux citoyens.">
       <template #cta>
         <a href="https://pyrold.fr" target="_blank" rel="noopener" class="btn btn-primary inline-flex items-center gap-2">
           Accéder à PyrOLD
