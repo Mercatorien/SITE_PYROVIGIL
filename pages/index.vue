@@ -2,10 +2,26 @@
   <div>
     <!-- ══ HERO ══ -->
     <section class="relative overflow-hidden bg-brand-cream border-b border-brand-dark/10">
-      <!-- Relief : courbes de niveau réelles, en fond pleine hauteur sur la droite
-           (bord droit/haut/bas), estompées vers la gauche. Derrière le contenu. -->
-      <img :src="asset('/img/courbes-niveau.webp')" alt="" aria-hidden="true"
-        class="hero-contours hidden lg:block pointer-events-none select-none absolute inset-y-0 right-0 z-0 h-full w-[52%] object-cover object-right" />
+      <div class="relative">
+      <!-- Carte des OLD plein cadre sur le tiers droit (extrait réel de la démo PyrOLD, Cuers), fondue vers la gauche -->
+      <div class="hidden lg:block absolute inset-y-0 right-0 w-1/3 z-0 fade-up" style="animation-delay:.4s">
+        <ClientOnly>
+          <PyroldMiniMap hero />
+          <template #fallback><div class="w-full h-full bg-brand-dark/90"></div></template>
+        </ClientOnly>
+        <!-- dégradé vertical : bord gauche fondu dans le fond crème -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-2/5 hero-map-fade"></div>
+        <!-- légende et accès -->
+        <ul class="pointer-events-none absolute top-5 right-5 space-y-1.5 rounded-lg bg-brand-dark/75 backdrop-blur px-3 py-2.5 font-mono text-[10px] text-white">
+          <li class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm" style="background:conic-gradient(#e8651a 0 25%,#2e86c1 0 50%,#f5b041 0 75%,#16a085 0)"></span>OLD des parcelles</li>
+          <li class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm border border-red-500" style="background:repeating-linear-gradient(45deg,#cc0000 0 1.5px,transparent 1.5px 4px)"></span>OLD des routes</li>
+          <li class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm border-2 border-[#F5CF27]"></span>Installations soumises</li>
+        </ul>
+        <NuxtLink to="/pyrold" class="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-brand-dark/80 backdrop-blur px-4 py-2 font-mono text-[11px] text-white hover:bg-brand-orange transition">
+          Démo · Cuers (Var) — Découvrir PyrOLD
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </NuxtLink>
+      </div>
       <div class="relative z-10 container-x pt-16 pb-20 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 hero-intro">
           <p class="eyebrow mb-6 fade-up" style="animation-delay:.05s">Experts en défense des forêts contre l'incendie</p>
@@ -26,12 +42,7 @@
           </div>
         </div>
 
-        <!-- Cône de propagation du feu sur relief -->
-        <div class="lg:col-span-5 hidden lg:block">
-          <div class="relative aspect-square">
-            <HeroFireMap />
-          </div>
-        </div>
+      </div>
       </div>
 
       <!-- Bandeau de domaines défilant -->
@@ -411,15 +422,8 @@ const pyroldFeatures = [
 </script>
 
 <style scoped>
-/* Relief de fond du hero : courbes de niveau réelles, cantonnées à droite,
-   estompées vers la gauche pour ne pas concurrencer le cône de propagation. */
-.hero-contours {
-  opacity: .4;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 42%);
-  /* Promotion sur une couche GPU dédiée → les animations du hero ne
-     re-rasterisent plus le SVG (évite le lag). */
-  transform: translateZ(0);
-  will-change: transform;
+/* Fondu vertical : la carte émerge du fond crème (bord gauche) */
+.hero-map-fade {
+  background: linear-gradient(to right, #f5f3ee 0%, rgba(245, 243, 238, .75) 35%, rgba(245, 243, 238, 0) 100%);
 }
 </style>

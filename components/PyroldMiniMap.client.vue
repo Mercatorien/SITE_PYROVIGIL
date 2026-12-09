@@ -17,6 +17,9 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 
+// hero : carte plein cadre — zonage plus lisible, centre décalé vers la droite (le bord gauche est fondu)
+const props = defineProps({ hero: Boolean })
+
 // Emprise de démonstration : Cuers (Var). Vue verrouillée autour de ce centre.
 const CENTER = [6.056850411428712, 43.249112930041576]
 const BOUNDS = [[6.0428, 43.2381], [6.0708, 43.2601]] // [SO, NE] — empêche de trop s'éloigner
@@ -49,6 +52,18 @@ function makeHatch(size = 8, color = '#CC0000') {
   return ctx.getImageData(0, 0, size, size)
 }
 
+// Chargement JSON avec nouvelles tentatives (réseau instable, redémarrage du serveur…)
+async function getJson(url, essais = 5) {
+  for (let i = 0; i < essais; i++) {
+    try {
+      const rep = await fetch(url)
+      if (rep.ok) return await rep.json()
+    } catch (e) { /* on réessaie */ }
+    await new Promise(r => setTimeout(r, 600 * (i + 1)))
+  }
+  throw new Error('chargement impossible : ' + url)
+}
+
 onMounted(async () => {
   // Import dynamique (v5 : export par défaut = objet maplibregl).
   // MapLibre reste hors du bundle serveur et du bundle principal.
@@ -64,6 +79,7 @@ onMounted(async () => {
     minZoom: 14,
     maxZoom: 19,
     pitch: 38,
+    padding: props.hero ? { left: 140, top: 0, right: 0, bottom: 0 } : undefined,
     maxBounds: BOUNDS,
     attributionControl: false,
     style: {
@@ -113,10 +129,10 @@ onMounted(async () => {
     let parcelles, batiments, old, routes
     try {
       ;[parcelles, batiments, old, routes] = await Promise.all([
-        fetch(PARCELLES_URL).then(r => r.json()),
-        fetch(BATIMENTS_URL).then(r => r.json()),
-        fetch(OLD_URL).then(r => r.json()),
-        fetch(ROUTES_URL).then(r => r.json()),
+        getJson(PARCELLES_URL),
+        getJson(BATIMENTS_URL),
+        getJson(OLD_URL),
+        getJson(ROUTES_URL),
       ])
     } catch (e) { return }
 
@@ -131,9 +147,9 @@ onMounted(async () => {
     add(() => map.addSource('batiments', { type: 'geojson', data: batiments }), 'src batiments')
 
     add(() => map.addLayer({ id: 'old-fill', type: 'fill', source: 'old', filter: GEN,
-      paint: { 'fill-color': ['get', '_color'], 'fill-opacity': 0.45 } }), 'old-fill')
+      paint: { 'fill-color': ['get', '_color'], 'fill-opacity': props.hero ? 0.7 : 0.45 } }), 'old-fill')
     add(() => map.addLayer({ id: 'old-line', type: 'line', source: 'old', filter: GEN,
-      paint: { 'line-color': ['get', '_color'], 'line-width': 1, 'line-opacity': 0.85 } }), 'old-line')
+      paint: { 'line-color': ['get', '_color'], 'line-width': props.hero ? 1.6 : 1, 'line-opacity': 0.95 } }), 'old-line')
     if (hatchOk) add(() => map.addLayer({ id: 'old-route-fill', type: 'fill', source: 'old', filter: ROUTE,
       paint: { 'fill-pattern': 'hatch-old-route', 'fill-opacity': 0.9 } }), 'old-route-fill')
     add(() => map.addLayer({ id: 'old-route-line', type: 'line', source: 'old', filter: ROUTE,

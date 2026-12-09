@@ -186,7 +186,7 @@
         </div>
         <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl bg-white">
-            <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">Fiche_OLD_83049_AE_0103.pdf</span></div>
+            <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">Fiche_OLD_83049_AE_0199.pdf</span></div>
             <div class="relative">
               <iframe :src="asset('/docs/fiche-old-exemple.pdf') + '#toolbar=0&view=FitH'" title="Fiche OLD — exemple (parcelle de Cuers)"
                 class="w-full h-[460px] sm:h-[560px] block bg-white"></iframe>
@@ -230,41 +230,64 @@
         <!-- Frise chronologique : courriers et contrôles (même chaîne que la fiche parcelle de PyrOLD) -->
         <div class="mt-16" v-reveal>
           <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid mb-6">Courriers et contrôles, étape par étape</p>
+          <div class="max-w-3xl mb-5 flex flex-wrap items-center justify-between gap-3 text-sm text-brand-mid">
+            <p>Essayez : générez, marquez « envoyé », et la procédure avance d'elle-même.</p>
+            <button type="button" class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep hover:underline" @click="reinit">Recommencer</button>
+          </div>
           <ol class="relative max-w-3xl">
-            <li v-for="(e, i) in chaine" :key="e.titre" class="relative pl-14 pb-8 last:pb-0">
-              <!-- trait vertical -->
-              <span v-if="i < chaine.length - 1" class="absolute left-[15px] top-8 bottom-0 w-0.5 bg-brand-dark/15"></span>
-              <!-- pastille : pleine pour l'étape en cours, creuse pour les suivantes -->
-              <span class="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center"
-                :class="i === 0 ? 'bg-brand-orange' : 'bg-white border-2 border-brand-dark/20'">
-                <span v-if="i === 0" class="w-2.5 h-2.5 rounded-full bg-white"></span>
-              </span>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <h4 class="font-display text-lg leading-tight" :class="i === 0 ? 'font-bold text-brand-dark' : 'font-semibold text-brand-dark/80'">{{ e.titre }}</h4>
-                <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls[e.tag]">{{ e.tag }}</span>
-              </div>
-              <p v-if="e.info" class="mt-1.5 text-brand-mid leading-relaxed">{{ e.info }}</p>
-              <p v-if="e.courrier" class="mt-2 flex flex-wrap items-center gap-2.5 text-brand-mid">
-                <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls.courrier">courrier</span>{{ e.courrier }}
-              </p>
+            <li v-for="(e, i) in chaine" :key="e.titre" class="relative pl-14 pb-6 last:pb-0">
+              <span v-if="i < chaine.length - 1" class="absolute left-[15px] top-8 bottom-0 w-0.5 transition-colors" :class="fait(i) ? 'bg-brand-forest' : 'bg-brand-dark/15'"></span>
+              <!-- pastille : verte = faite, orange = en cours, creuse = à venir -->
+              <button type="button" class="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center transition hover:scale-110 hover:ring-4 hover:ring-brand-orange/25 focus-visible:ring-4 focus-visible:ring-brand-orange/40 outline-none"
+                :class="fait(i) ? 'bg-brand-forest' : (i === courante ? 'bg-brand-orange' : 'bg-white border-2 border-brand-dark/20')"
+                :aria-label="(ouvert === i ? 'Replier : ' : 'Ouvrir : ') + e.titre" :aria-expanded="ouvert === i" @click="ouvert = ouvert === i ? -1 : i">
+                <svg v-if="fait(i)" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span v-else-if="i === courante" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+              </button>
+              <button type="button" class="w-full text-left rounded-lg -mx-2 px-2 py-1 hover:bg-brand-cream transition focus-visible:ring-2 focus-visible:ring-brand-orange outline-none"
+                :aria-expanded="ouvert === i" @click="ouvert = ouvert === i ? -1 : i">
+                <span class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <span class="font-display text-lg leading-tight" :class="i === courante ? 'font-bold text-brand-dark' : (fait(i) ? 'font-semibold text-brand-dark' : 'font-semibold text-brand-dark/60')">{{ e.titre }}</span>
+                  <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls[e.tag]">{{ e.tag }}</span>
+                  <span v-if="e.courrier" class="font-mono text-[11px] text-brand-mid">{{ nbEnvoyes(i) }} / {{ proprietairesExemple.length }} envoyé{{ nbEnvoyes(i) > 1 ? 's' : '' }}</span>
+                  <svg class="w-4 h-4 text-brand-mid ml-auto transition-transform" :class="ouvert === i ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+                <span v-if="e.info" class="block mt-1.5 text-brand-mid leading-relaxed">{{ e.info }}</span>
+              </button>
 
-              <!-- Étape 1 dépliée : génération et suivi des envois, propriétaire par propriétaire (exemple fictif) -->
-              <div v-if="i === 0" class="mt-4 space-y-3">
-                <span class="inline-block border border-brand-dark/15 rounded-lg px-4 py-2 text-sm text-brand-dark bg-white">Générer : Information (A) (.docx)</span>
-                <div v-for="o in proprietairesExemple" :key="o" class="flex flex-wrap items-center justify-between gap-3 border border-brand-dark/10 rounded-lg bg-white px-4 py-3">
-                  <div>
-                    <p class="text-sm text-brand-dark">{{ o }}</p>
-                    <span class="mt-2 inline-flex items-center gap-2 border-2 border-brand-dark/20 rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-dark">À envoyer
-                      <svg class="w-3.5 h-3.5 text-brand-mid" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                    </span>
+              <!-- Détail de l'étape -->
+              <div v-if="ouvert === i" class="mt-3 space-y-3">
+                <p v-if="e.aide" class="text-sm text-brand-mid leading-relaxed">{{ e.aide }}</p>
+                <dl v-if="e.champs" class="grid sm:grid-cols-2 gap-3">
+                  <div v-for="c in e.champs" :key="c[0]" class="border border-brand-dark/10 rounded-lg bg-white px-4 py-2.5">
+                    <dt class="font-mono text-[10px] uppercase tracking-wider text-brand-mid">{{ c[0] }}</dt>
+                    <dd class="mt-0.5 text-sm text-brand-dark">{{ c[1] }}</dd>
                   </div>
-                  <span class="border border-brand-dark/15 rounded-lg px-3 py-1.5 text-sm text-brand-dark">Télécharger</span>
-                </div>
-                <div class="space-y-1.5 text-sm text-brand-dark">
-                  <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-brand-orange flex items-center justify-center"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Marquer « envoyé » après le téléchargement</p>
-                  <p class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-brand-orange flex items-center justify-center"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Choisir les dates avant de générer</p>
-                </div>
-                <p class="font-mono text-[11px] text-brand-mid">Exemple illustratif — propriétaires fictifs.</p>
+                </dl>
+                <template v-if="e.courrier">
+                  <span class="inline-block border border-brand-dark/15 rounded-lg px-4 py-2 text-sm text-brand-dark bg-white">Générer : {{ e.courrier }} (.docx)</span>
+                  <div v-for="(o, k) in proprietairesExemple" :key="o.nom" class="flex flex-wrap items-center justify-between gap-3 border border-brand-dark/10 rounded-lg bg-white px-4 py-3">
+                    <div>
+                      <p class="text-sm text-brand-dark"><span class="font-semibold">{{ o.nom }}</span> — {{ o.role }}</p>
+                      <span class="mt-2 inline-flex items-center gap-2 border-2 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors"
+                        :class="envoye[i][k] ? 'border-brand-forest bg-brand-forest/10 text-brand-forest-deep' : 'border-brand-dark/20 text-brand-dark'">
+                        {{ envoye[i][k] ? 'Envoyé' : 'À envoyer' }}
+                      </span>
+                    </div>
+                    <div class="flex gap-2">
+                      <span class="border border-brand-dark/15 rounded-lg px-3 py-1.5 text-sm text-brand-dark">Télécharger</span>
+                      <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-semibold transition"
+                        :class="envoye[i][k] ? 'border border-brand-dark/15 text-brand-mid hover:text-brand-dark' : 'bg-brand-orange text-white hover:bg-brand-orange-deep'"
+                        @click="basculer(i, k)">{{ envoye[i][k] ? 'Annuler' : 'Marquer envoyé' }}</button>
+                    </div>
+                  </div>
+                  <p class="font-mono text-[11px] text-brand-mid">Exemple illustratif — propriétaires fictifs.</p>
+                </template>
+                <template v-else>
+                  <button type="button" class="rounded-lg px-4 py-2 text-sm font-semibold transition"
+                    :class="valide[i] ? 'border border-brand-dark/15 text-brand-mid hover:text-brand-dark' : 'bg-brand-orange text-white hover:bg-brand-orange-deep'"
+                    @click="basculerValidation(i)">{{ valide[i] ? 'Annuler la validation' : 'Valider cette étape' }}</button>
+                </template>
               </div>
             </li>
           </ol>
@@ -297,7 +320,10 @@
           <p class="mt-5 font-mono text-[11px] text-brand-mid">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
         </div>
         <div class="lg:col-span-7" v-reveal="100">
-          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white p-6 sm:p-8">
+          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+            <img :src="asset('/img/pyrold-prediagnostic.webp')" alt="Carte PyrOLD : zones OLD colorées selon l'écart apparent à la conformité, parcelle C 3014 à 64 % d'écart apparent"
+              loading="lazy" decoding="async" class="w-full h-56 sm:h-64 block object-cover object-[50%_35%]" />
+          <div class="p-6 sm:p-8">
             <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Écart apparent à la conformité — par parcelle</p>
             <div class="mt-5 flex h-9 rounded overflow-hidden">
               <span v-for="k in classesPrediag" :key="k.c" class="flex-1" :style="{ background: k.c }"></span>
@@ -311,6 +337,7 @@
               <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Liste priorisée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">des parcelles à contrôler, du plus au moins éloigné.</p></div>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -319,28 +346,17 @@
     <section id="photos" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
       <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-7 order-last lg:order-first" v-reveal="100">
-          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
-            <svg viewBox="0 0 640 360" class="w-full block" role="img" aria-label="Carte avec des photos géolocalisées numérotées, rattachées à des parcelles">
-              <rect width="640" height="360" fill="#F4F1EA"/>
-              <g fill="none" stroke="#1B2A3B" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 3">
-                <path d="M40 60 L250 40 L290 150 L70 190 Z"/><path d="M290 150 L250 40 L470 30 L520 140 Z"/>
-                <path d="M70 190 L290 150 L330 300 L90 330 Z"/><path d="M290 150 L520 140 L570 290 L330 300 Z"/>
-              </g>
-              <path d="M70 190 L290 150 L330 300 L90 330 Z" fill="#E8651A" fill-opacity=".22" stroke="#E8651A" stroke-width="1.6"/>
-              <g v-for="(pt, i) in [[150, 240], [230, 200], [280, 270]]" :key="i">
-                <circle :cx="pt[0]" :cy="pt[1]" r="9" fill="#fff" stroke="#1B2A3B" stroke-width="3"/>
-                <text :x="pt[0] + 14" :y="pt[1] - 10" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#1B2A3B">{{ i + 1 }}</text>
-              </g>
-              <g transform="translate(400 90)">
-                <rect width="190" height="84" rx="4" fill="#fff" stroke="#1B2A3B" stroke-opacity=".2"/>
-                <rect x="10" y="10" width="64" height="64" rx="3" fill="#2E9E3A" fill-opacity=".25"/>
-                <circle cx="22" cy="22" r="9" fill="#1B2A3B"/><text x="22" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#fff">1</text>
-                <text x="84" y="32" font-family="Lato, sans-serif" font-size="12" font-weight="700" fill="#1B2A3B">Avant travaux</text>
-                <text x="84" y="50" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b6b6b">Date · heure · GPS</text>
-                <text x="84" y="66" font-family="Lato, sans-serif" font-size="11" fill="#6b6b6b">Commentaire…</text>
-              </g>
-            </svg>
-            <p class="px-5 py-3 font-mono text-[11px] text-brand-mid border-t border-brand-dark/10">Schéma illustratif — chaque point de la carte correspond à une photo numérotée dans la fiche.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+            <!-- Même photo prise et consultée sur smartphone (à gauche du PC, sans superposition) -->
+            <div class="flex-none mx-auto sm:mx-0 w-40 lg:w-44 rounded-[1.6rem] border-[5px] border-brand-dark shadow-2xl overflow-hidden bg-brand-dark">
+              <img :src="asset('/img/pyrold-photo-terrain-mobile.webp')" alt="PyrOLD sur smartphone : la fiche d'une photo terrain géolocalisée"
+                loading="lazy" decoding="async" class="w-full block" />
+            </div>
+            <div class="min-w-0 flex-1 rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+              <img :src="asset('/img/pyrold-photo-terrain.webp')" alt="PyrOLD sur ordinateur : une photo terrain géolocalisée sur la carte, avec sa date, son auteur et son commentaire"
+                loading="lazy" decoding="async" class="w-full block" />
+              <p class="px-5 py-3 font-mono text-[11px] text-brand-mid border-t border-brand-dark/10">Exemple réel (démo de Cuers) — la photo est rattachée à sa position sur la carte, avec date, auteur et commentaire.</p>
+            </div>
           </div>
         </div>
         <div class="lg:col-span-5" v-reveal>
@@ -378,12 +394,41 @@
               <li v-for="b in citoyen.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
             </ul></div>
           </div>
-          <div class="lg:col-span-7 grid sm:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10" v-reveal="100">
+          <div class="lg:col-span-7 space-y-8" v-reveal="100">
+          <div class="grid sm:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
             <div v-for="e in etapesCitoyen" :key="e.n" class="bg-white p-6">
               <span class="idx">{{ e.n.padStart(2, '0') }}</span>
               <h4 class="mt-3 font-display font-bold text-brand-dark">{{ e.t }}</h4>
               <p class="mt-2 text-sm text-brand-mid leading-relaxed">{{ e.d }}</p>
             </div>
+          </div>
+
+          <!-- Connexions des habitants par jour (illustration, sans valeurs) -->
+          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white p-5 sm:p-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Connexions des habitants, par jour</p>
+            <svg viewBox="0 0 600 230" class="mt-4 w-full" role="img" aria-label="Graphique illustratif : le nombre de connexions d'habitants par jour augmente après l'envoi du courrier d'information puis décroît">
+              <!-- axes (sans graduations) -->
+              <path d="M40 10 V190 H590" fill="none" stroke="#1B2A3B" stroke-opacity=".35" stroke-width="1.5"/>
+              <path d="M40 10 l-4 8 h8 z" fill="#1B2A3B" fill-opacity=".35"/>
+              <path d="M590 190 l-8 -4 v8 z" fill="#1B2A3B" fill-opacity=".35"/>
+              <!-- barres -->
+              <g>
+                <rect v-for="(v, i) in connexions" :key="i" :x="48 + i * 17.8" :width="12" :y="190 - v * 1.65" :height="v * 1.65" rx="2"
+                  :fill="i === jourSurvol ? '#c44a00' : (i >= 5 ? '#E8651A' : '#1B2A3B')" :fill-opacity="i === jourSurvol ? 1 : (i >= 5 ? .85 : .35)"
+                  class="transition-colors" @mouseenter="jourSurvol = i" @mouseleave="jourSurvol = -1" />
+              </g>
+              <!-- repère : envoi du courrier -->
+              <path d="M133 22 V190" stroke="#2E9E3A" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="139" y="30" font-family="Lato, sans-serif" font-size="12" font-weight="700" fill="#1F7A2B">Courrier d'information envoyé</text>
+              <!-- repère : jour survolé -->
+              <text v-if="jourSurvol >= 0" :x="Math.min(48 + jourSurvol * 17.8 + 6, 560)" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c44a00">J{{ jourSurvol + 1 }}</text>
+              <text x="48" y="212" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6b6b6b" v-if="jourSurvol < 0">J1</text>
+              <text x="560" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6b6b6b" v-if="jourSurvol < 0">J30</text>
+              <text x="300" y="226" text-anchor="middle" font-family="Lato, sans-serif" font-size="12" fill="#6b6b6b">Jours</text>
+              <text transform="translate(14 100) rotate(-90)" text-anchor="middle" font-family="Lato, sans-serif" font-size="12" fill="#6b6b6b">Connexions</text>
+            </svg>
+            <p class="mt-2 font-mono text-[11px] text-brand-mid">Graphique illustratif : les pics suivent les courriers et les relances, vous voyez si les habitants se saisissent de la démarche.</p>
+          </div>
           </div>
         </div>
       </div>
@@ -450,8 +495,9 @@ const terrain = {
 }
 const fiches = {
   points: [
-    'Identification de la parcelle et synthèse des obligations : surface OLD, parcelles impactées, distance réglementaire, zonage PLU, PPRIF.',
-    'Carte des zones OLD et détail des surfaces à débroussailler, parcelle par parcelle.',
+    'Identification de la parcelle et synthèse des obligations : surface OLD, parcelles impactées, distance réglementaire, pré-diagnostic, zonage PLU, PPRIF.',
+    'Carte des zones OLD, des installations et des lignes électriques concernées, et détail des surfaces à débroussailler, parcelle par parcelle.',
+    'Un QR code renvoie vers la parcelle en ligne, sans inscription.',
     'Prête à imprimer et à remettre à l\'administré — export à l\'unité ou en lot pour toute la commune.',
   ],
   besoin: [
@@ -500,7 +546,7 @@ const photos = {
 }
 const citoyen = {
   points: [
-    'Chaque propriétaire accède à sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse.',
+    'Chaque propriétaire accède à sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse via le mode citoyen.',
     'Il voit ses obligations, la zone concernée, le zonage et les routes alentour, dans une version claire du mode Parcelle.',
     'Une parcelle sans OLD le dit explicitement, pour éviter les inquiétudes inutiles.',
   ],
@@ -509,6 +555,9 @@ const citoyen = {
     'Mesurer l\'implication des citoyens dans la démarche, grâce au comptage de leurs connexions.',
   ],
 }
+// Connexions quotidiennes illustratives (30 jours) : pic après le courrier, puis décroissance et petits rebonds
+const connexions = [6, 8, 7, 9, 8, 38, 66, 82, 71, 55, 44, 36, 30, 27, 22, 34, 40, 33, 26, 22, 19, 17, 24, 47, 52, 38, 28, 22, 18, 16]
+const jourSurvol = ref(-1)
 const etapesCitoyen = [
   { n: '1', t: 'Un accès simple', d: 'QR code de la fiche, lien direct dans le courrier, ou recherche par adresse.' },
   { n: '2', t: 'Sa parcelle, sans compte', d: 'Ses obligations, la zone OLD, le zonage et les routes, en mode citoyen.' },
@@ -531,13 +580,13 @@ const courrierSlides = [
 
 // Frise courriers et contrôles (chaîne de la fiche parcelle)
 const chaine = [
-  { titre: 'Information du propriétaire (A)', tag: 'courrier', info: '0 propriétaire sur 4 informé' },
-  { titre: 'À contrôler', tag: 'à planifier' },
-  { titre: 'Contrôlé une première fois', tag: 'contrôle', courrier: 'Avis de passage (D) · 0 envoyé sur 4' },
-  { titre: 'Contrôlé une seconde fois', tag: 'contrôle' },
-  { titre: 'Mise en demeure', tag: 'procédure', courrier: 'Mise en demeure (E1) · 0 envoyé sur 4' },
-  { titre: 'Constat du maire', tag: 'constat', info: 'Obligatoire avant les travaux d\'office : au moins un mois après la mise en demeure (R. 134-5).' },
-  { titre: 'Travaux d\'office', tag: 'procédure', courrier: 'Exécution d\'office (G) · 0 envoyé sur 4' },
+  { titre: 'Information du propriétaire (A)', tag: 'courrier', courrier: 'Information (A)' },
+  { titre: 'À contrôler', tag: 'à planifier', aide: 'La parcelle entre dans la file de contrôle : on planifie la visite et on prépare la fiche terrain.', champs: [['Date de contrôle prévue', 'à planifier'], ['Agent affecté', 'Police municipale / agent ONF'], ['Fiche parcelle', 'PDF avec carte et zones OLD'], ['Pré-diagnostic', 'estimation par images satellite']] },
+  { titre: 'Contrôlé une première fois', tag: 'contrôle', courrier: 'Avis de passage (D)', aide: 'Le propriétaire est prévenu de la visite, puis la parcelle est contrôlée sur le terrain.', champs: [['Date du contrôle', 'à renseigner'], ['Résultat', 'conforme / non conforme'], ['Photos géolocalisées', 'prises depuis le mobile']] },
+  { titre: 'Contrôlé une seconde fois', tag: 'contrôle', aide: 'Nouveau passage après le délai laissé au propriétaire : on compare avec le premier contrôle.', champs: [['Date du second contrôle', 'à renseigner'], ['Résultat', 'conforme / non conforme'], ['Comparaison', 'photos avant / après']] },
+  { titre: 'Mise en demeure', tag: 'procédure', courrier: 'Mise en demeure (E1)', aide: 'Si la parcelle reste non conforme, le maire met le propriétaire en demeure de réaliser les travaux.', champs: [['Délai accordé', 'à fixer par le maire'], ['Envoi', 'LRAR à chaque propriétaire']] },
+  { titre: 'Constat du maire', tag: 'constat', info: 'Obligatoire avant les travaux d\'office : au moins un mois après la mise en demeure (R. 134-5).', champs: [['Date du constat', 'à renseigner (≥ 1 mois après la mise en demeure)'], ['Constat', 'manquement persistant ou régularisé']] },
+  { titre: 'Travaux d\'office', tag: 'procédure', courrier: 'Exécution d\'office (G)', aide: 'Si le manquement persiste, la commune fait réaliser les travaux aux frais du propriétaire.', champs: [['Entreprise', 'à désigner'], ['Coût', 'à la charge des propriétaires']] },
 ]
 const tagCls = {
   courrier: 'bg-brand-orange/15 text-brand-orange-deep',
@@ -546,7 +595,38 @@ const tagCls = {
   constat: 'bg-brand-dark/[0.07] text-brand-dark/75',
   'à planifier': 'bg-brand-dark/[0.07] text-brand-dark/75',
 }
-const proprietairesExemple = ['Propriétaire 1 — Usufruitier', 'Propriétaire 2 — Usufruitier', 'Propriétaire 3 — Nu-propriétaire', 'Propriétaire 4 — Nu-propriétaire']
+// Couple fictif (démonstration)
+const proprietairesExemple = [
+  { nom: 'Jean-Marc Lefèvre', role: 'Propriétaire' },
+  { nom: 'Sylvie Lefèvre', role: 'Propriétaire' },
+]
+// État de la frise interactive : envois par étape/propriétaire, validations des étapes sans courrier
+const nouvelEtat = () => ({
+  envoye: chaine.map(e => e.courrier ? proprietairesExemple.map(() => false) : null),
+  valide: chaine.map(() => false),
+})
+const etat = reactive(nouvelEtat())
+const envoye = etat.envoye
+const valide = etat.valide
+const ouvert = ref(0)
+const nbEnvoyes = (i) => envoye[i].filter(Boolean).length
+const fait = (i) => chaine[i].courrier ? nbEnvoyes(i) === proprietairesExemple.length : valide[i]
+const courante = computed(() => { const i = chaine.findIndex((_, j) => !fait(j)); return i === -1 ? chaine.length : i })
+const marquer = (i, val) => { if (chaine[i].courrier) envoye[i].fill(val); else valide[i] = val }
+// Cascade : valider l'étape n valide toutes les précédentes ; dévalider l'étape n dévalide toutes les suivantes
+const cascade = (i) => {
+  if (fait(i)) { for (let j = 0; j < i; j++) marquer(j, true) }
+  else { for (let j = i + 1; j < chaine.length; j++) marquer(j, false) }
+}
+const basculer = (i, k) => {
+  envoye[i][k] = !envoye[i][k]
+  cascade(i)
+  if (fait(i) && i + 1 < chaine.length) ouvert.value = i + 1
+}
+const basculerValidation = (i) => { valide[i] = !valide[i]; cascade(i) }
+const reinit = () => {
+  envoye.forEach((l, i) => l && l.fill(false)); valide.fill(false); ouvert.value = 0
+}
 const alertes = [
   '60 j sans réponse au courrier 1 → relance en LRAR',
   '30 j sans réponse du propriétaire → refus tacite : transfert de responsabilité',
