@@ -179,7 +179,7 @@
           <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in fiches.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
-          <a :href="asset('/docs/fiche-old-exemple.pdf')" target="_blank" rel="noopener" class="btn btn-ghost mt-8 inline-flex items-center gap-2">
+          <a :href="asset('/docs/Fiche_OLD_83049_AE_0199.pdf')" target="_blank" rel="noopener" class="btn btn-ghost mt-8 inline-flex items-center gap-2">
             Ouvrir la fiche exemple (PDF)
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
           </a>
@@ -188,7 +188,7 @@
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl bg-white">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">Fiche_OLD_83049_AE_0199.pdf</span></div>
             <div class="relative">
-              <iframe :src="asset('/docs/fiche-old-exemple.pdf') + '#toolbar=0&view=FitH'" title="Fiche OLD — exemple (parcelle de Cuers)"
+              <iframe :src="asset('/docs/Fiche_OLD_83049_AE_0199.pdf') + '#toolbar=0&view=FitH'" title="Fiche OLD — exemple (parcelle de Cuers)"
                 class="w-full h-[460px] sm:h-[560px] block bg-white"></iframe>
               <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-2.5">
                 <span class="font-mono text-[11px] text-brand-mid inline-flex items-center gap-1.5 scroll-hint">

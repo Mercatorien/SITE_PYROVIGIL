@@ -32,7 +32,7 @@ const OLD_URL = asset('/data/cuers-demo/old.geojson')
 const ROUTES_URL = asset('/data/cuers-demo/routes.geojson')
 
 const el = ref(null)
-const showHint = ref(true)
+const showHint = ref(!props.hero)
 let map = null
 let rafId = null
 
@@ -79,6 +79,7 @@ onMounted(async () => {
     minZoom: 14,
     maxZoom: 19,
     pitch: 38,
+    interactive: !props.hero,   // hero : carte non manipulable (rotation lente automatique uniquement)
     padding: props.hero ? { left: 140, top: 0, right: 0, bottom: 0 } : undefined,
     maxBounds: BOUNDS,
     attributionControl: false,
