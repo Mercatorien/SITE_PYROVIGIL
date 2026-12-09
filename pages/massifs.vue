@@ -5,7 +5,6 @@
       intro="Les niveaux de danger et les restrictions d'accès des massifs de 15 départements, publiés chaque jour par les préfectures, réunis sur une seule carte.">
       <template #cta>
         <a href="#carte" class="btn btn-primary">Voir la carte du jour</a>
-        <a href="https://pyrold.fr/cuers_demo/carte" target="_blank" rel="noopener" class="btn btn-ghost">Découvrir PyrOLD ↗</a>
       </template>
     </PageHero>
 

@@ -189,7 +189,7 @@
     <section id="terrain" class="section">
       <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="flex justify-center order-last lg:order-first" v-reveal="100">
-          <img :src="asset('/img/pyrold-showcase-mobile.webp')" alt="PyrOLD sur mobile — relevés de terrain géolocalisés"
+          <img :src="asset('/img/pyrold-showcase-mobile-cadre.webp')" alt="PyrOLD sur mobile — relevés de terrain géolocalisés"
             loading="lazy" decoding="async" class="w-48 sm:w-56 drop-shadow-2xl" />
         </div>
         <div v-reveal>
@@ -576,9 +576,9 @@ const classesPrediag = [
 
 // Carrousel courriers
 const courrierSlides = [
-  { src: '/img/pyrold-showcase-5.webp', label: 'Suivi des courriers — avancement & export' },
-  { src: '/img/pyrold-courrier-a.webp', label: 'La carte se colorise selon l\'avancement de la procédure' },
-  { src: '/img/pyrold-courrier-b.webp', label: 'Dossier : génération des courriers & historique' },
+  { src: '/img/pyrold-courrier-suivi.webp', label: 'Suivi des courriers — avancement & export' },
+  { src: '/img/pyrold-courrier-carte.webp', label: 'La carte se colorise selon l\'avancement de la procédure' },
+  { src: '/img/pyrold-courrier-dossier.webp', label: 'Dossier : génération des courriers & historique' },
 ]
 
 // Frise courriers et contrôles (chaîne de la fiche parcelle)

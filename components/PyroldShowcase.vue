@@ -47,7 +47,7 @@ const slides = [
   { src: '/img/pyrold-showcase-4.webp', label: 'Tableau de bord communal', alt: 'PyrOLD — tableau de bord et statistiques communales' },
   { src: '/img/pyrold-showcase-5.webp', label: 'Suivi des courriers (LRAR, préfet)', alt: 'PyrOLD — suivi et génération des courriers' },
 ]
-const mobile = '/img/pyrold-showcase-mobile.webp'
+const mobile = '/img/pyrold-showcase-mobile-cadre.webp'
 
 const current = ref(0)
 const paused = ref(false)
