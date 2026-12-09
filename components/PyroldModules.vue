@@ -13,9 +13,12 @@
     </section>
 
     <!-- Navigation sticky des modules -->
-    <nav class="sticky top-20 lg:top-24 z-30 bg-white/85 backdrop-blur border-y border-brand-dark/10">
-      <div class="container-x flex gap-1.5 overflow-x-auto no-scrollbar py-3">
-        <button v-for="m in nav" :key="m.id" type="button" @click="scrollTo(m.id)"
+    <nav class="sticky top-20 lg:top-24 z-30 bg-white/85 backdrop-blur border-y border-brand-dark/10 relative">
+      <!-- dégradés : indiquent que la barre défile sur petit écran -->
+      <span class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
+      <div ref="navEl" class="container-x flex gap-1.5 overflow-x-auto no-scrollbar py-3 scroll-smooth">
+        <button v-for="m in nav" :key="m.id" type="button" :data-nav="m.id" @click="scrollTo(m.id)"
           class="flex-none px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider transition whitespace-nowrap"
           :class="active === m.id ? 'bg-brand-orange text-white' : 'text-brand-mid hover:text-brand-dark hover:bg-brand-cream'">
           <span class="opacity-60">{{ m.num }}</span> · {{ m.short }}
@@ -143,7 +146,46 @@
       </div>
     </section>
 
-    <!-- 04 · TERRAIN -->
+    <!-- 04 · PRÉ-DIAGNOSTIC DE CONFORMITÉ -->
+    <section id="prediagnostic" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
+      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5" v-reveal>
+          <p class="eyebrow mb-3">04 — Pré-diagnostic de conformité</p>
+          <h3 class="h-section">Savoir où contrôler en premier, depuis le ciel</h3>
+          <ul class="mt-7 space-y-3.5">
+            <li v-for="p in prediag.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
+            </li>
+          </ul>
+          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+            <li v-for="b in prediag.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
+          </ul></div>
+          <p class="mt-5 font-mono text-[11px] text-brand-mid">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
+        </div>
+        <div class="lg:col-span-7" v-reveal="100">
+          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+            <img :src="asset('/img/pyrold-prediagnostic.webp')" alt="Carte PyrOLD : zones OLD colorées selon l'écart apparent à la conformité, parcelle C 3014 à 64 % d'écart apparent"
+              loading="lazy" decoding="async" class="w-full h-56 sm:h-64 block object-cover object-[50%_35%]" />
+          <div class="p-6 sm:p-8">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Écart apparent à la conformité — par parcelle</p>
+            <div class="mt-5 flex h-9 rounded overflow-hidden">
+              <span v-for="k in classesPrediag" :key="k.c" class="flex-1" :style="{ background: k.c }"></span>
+            </div>
+            <div class="mt-2 flex justify-between font-mono text-[11px] text-brand-mid">
+              <span>{{ classesPrediag[0].l }}</span><span>{{ classesPrediag[4].l }}</span>
+            </div>
+            <div class="mt-7 grid sm:grid-cols-3 gap-4">
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">5 classes</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">d'effectifs égaux, propres à chaque commune.</p></div>
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Strate arborée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">analysée sur images satellite SPOT 6/7.</p></div>
+              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Liste priorisée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">des parcelles à contrôler, du plus au moins éloigné.</p></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · TERRAIN -->
     <section id="terrain" class="section">
       <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="flex justify-center order-last lg:order-first" v-reveal="100">
@@ -151,7 +193,7 @@
             loading="lazy" decoding="async" class="w-48 sm:w-56 drop-shadow-2xl" />
         </div>
         <div v-reveal>
-          <p class="eyebrow mb-3">04 — Terrain (mobile &amp; tablette)</p>
+          <p class="eyebrow mb-3">05 — Terrain (mobile &amp; tablette)</p>
           <h3 class="h-section">Des relevés de terrain, sans ressaisie</h3>
           <ul class="mt-7 space-y-3.5">
             <li v-for="p in terrain.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
@@ -165,11 +207,11 @@
       </div>
     </section>
 
-    <!-- 05 · FICHES PDF -->
+    <!-- 06 · FICHES PDF -->
     <section id="fiches" class="section border-t border-brand-dark/10 overflow-hidden">
       <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">05 — Fiches PDF</p>
+          <p class="eyebrow mb-3">06 — Fiches PDF</p>
           <h3 class="h-section">Une fiche réglementaire pour chaque parcelle</h3>
           <ul class="mt-7 space-y-3.5">
             <li v-for="p in fiches.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
@@ -203,12 +245,12 @@
       </div>
     </section>
 
-    <!-- 06 · MODULE COURRIERS -->
+    <!-- 07 · MODULE COURRIERS -->
     <section id="courriers" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
       <div class="container-x">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div class="lg:col-span-5" v-reveal>
-            <p class="eyebrow mb-3">06 — Module Courriers</p>
+            <p class="eyebrow mb-3">07 — Module Courriers</p>
             <h3 class="h-section">De la génération du courrier au suivi de la procédure</h3>
             <p class="mt-4 text-brand-mid leading-relaxed">
               L'OLD sur les fonds d'autrui impose une procédure écrite formalisée. PyrOLD la génère et la pilote de bout en bout.
@@ -303,47 +345,8 @@
       </div>
     </section>
 
-    <!-- 07 · PRÉ-DIAGNOSTIC DE CONFORMITÉ -->
-    <section id="prediagnostic" class="section overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">07 — Pré-diagnostic de conformité</p>
-          <h3 class="h-section">Savoir où contrôler en premier, depuis le ciel</h3>
-          <ul class="mt-7 space-y-3.5">
-            <li v-for="p in prediag.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
-              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
-            </li>
-          </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
-            <li v-for="b in prediag.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
-          </ul></div>
-          <p class="mt-5 font-mono text-[11px] text-brand-mid">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
-        </div>
-        <div class="lg:col-span-7" v-reveal="100">
-          <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
-            <img :src="asset('/img/pyrold-prediagnostic.webp')" alt="Carte PyrOLD : zones OLD colorées selon l'écart apparent à la conformité, parcelle C 3014 à 64 % d'écart apparent"
-              loading="lazy" decoding="async" class="w-full h-56 sm:h-64 block object-cover object-[50%_35%]" />
-          <div class="p-6 sm:p-8">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Écart apparent à la conformité — par parcelle</p>
-            <div class="mt-5 flex h-9 rounded overflow-hidden">
-              <span v-for="k in classesPrediag" :key="k.c" class="flex-1" :style="{ background: k.c }"></span>
-            </div>
-            <div class="mt-2 flex justify-between font-mono text-[11px] text-brand-mid">
-              <span>{{ classesPrediag[0].l }}</span><span>{{ classesPrediag[4].l }}</span>
-            </div>
-            <div class="mt-7 grid sm:grid-cols-3 gap-4">
-              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">5 classes</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">d'effectifs égaux, propres à chaque commune.</p></div>
-              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Strate arborée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">analysée sur images satellite SPOT 6/7.</p></div>
-              <div class="border-t-2 border-brand-orange pt-3"><p class="font-display font-bold text-brand-dark">Liste priorisée</p><p class="mt-1 text-sm text-brand-mid leading-relaxed">des parcelles à contrôler, du plus au moins éloigné.</p></div>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 08 · PHOTOS GÉOLOCALISÉES -->
-    <section id="photos" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
+    <section id="photos" class="section border-t border-brand-dark/10 overflow-hidden">
       <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-7 order-last lg:order-first" v-reveal="100">
           <div class="flex flex-col sm:flex-row sm:items-center gap-6">
@@ -406,7 +409,7 @@
           <!-- Connexions des habitants par jour (illustration, sans valeurs) -->
           <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white p-5 sm:p-6">
             <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Connexions des habitants, par jour</p>
-            <svg viewBox="0 0 600 230" class="mt-4 w-full" role="img" aria-label="Graphique illustratif : le nombre de connexions d'habitants par jour augmente après l'envoi du courrier d'information puis décroît">
+            <svg viewBox="0 0 600 250" class="mt-4 w-full" role="img" aria-label="Graphique illustratif : le nombre de connexions d'habitants par jour augmente après l'envoi du courrier d'information puis décroît">
               <!-- axes (sans graduations) -->
               <path d="M40 10 V190 H590" fill="none" stroke="#1B2A3B" stroke-opacity=".35" stroke-width="1.5"/>
               <path d="M40 10 l-4 8 h8 z" fill="#1B2A3B" fill-opacity=".35"/>
@@ -419,13 +422,13 @@
               </g>
               <!-- repère : envoi du courrier -->
               <path d="M133 22 V190" stroke="#2E9E3A" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <text x="139" y="30" font-family="Lato, sans-serif" font-size="12" font-weight="700" fill="#1F7A2B">Courrier d'information envoyé</text>
+              <text x="139" y="30" font-family="Lato, sans-serif" font-size="17" font-weight="700" fill="#1F7A2B">Courrier envoyé</text>
               <!-- repère : jour survolé -->
-              <text v-if="jourSurvol >= 0" :x="Math.min(48 + jourSurvol * 17.8 + 6, 560)" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c44a00">J{{ jourSurvol + 1 }}</text>
-              <text x="48" y="212" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6b6b6b" v-if="jourSurvol < 0">J1</text>
-              <text x="560" y="212" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6b6b6b" v-if="jourSurvol < 0">J30</text>
-              <text x="300" y="226" text-anchor="middle" font-family="Lato, sans-serif" font-size="12" fill="#6b6b6b">Jours</text>
-              <text transform="translate(14 100) rotate(-90)" text-anchor="middle" font-family="Lato, sans-serif" font-size="12" fill="#6b6b6b">Connexions</text>
+              <text v-if="jourSurvol >= 0" :x="Math.min(48 + jourSurvol * 17.8 + 6, 560)" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" fill="#c44a00">J{{ jourSurvol + 1 }}</text>
+              <text x="48" y="216" font-family="IBM Plex Mono, monospace" font-size="16" fill="#6b6b6b" v-if="jourSurvol < 0">J1</text>
+              <text x="560" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" fill="#6b6b6b" v-if="jourSurvol < 0">J30</text>
+              <text x="315" y="242" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" fill="#6b6b6b">Jours</text>
+              <text transform="translate(16 100) rotate(-90)" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" fill="#6b6b6b">Connexions</text>
             </svg>
             <p class="mt-2 font-mono text-[11px] text-brand-mid">Graphique illustratif : les pics suivent les courriers et les relances, vous voyez si les habitants se saisissent de la démarche.</p>
           </div>
@@ -437,16 +440,16 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const nav = [
   { id: 'carte', num: '01', short: 'Carte' },
   { id: 'parcelle', num: '02', short: 'Parcelle' },
   { id: 'dashboard', num: '03', short: 'Dashboard' },
-  { id: 'terrain', num: '04', short: 'Terrain' },
-  { id: 'fiches', num: '05', short: 'Fiches PDF' },
-  { id: 'courriers', num: '06', short: 'Courriers' },
-  { id: 'prediagnostic', num: '07', short: 'Pré-diagnostic' },
+  { id: 'prediagnostic', num: '04', short: 'Pré-diagnostic' },
+  { id: 'terrain', num: '05', short: 'Terrain' },
+  { id: 'fiches', num: '06', short: 'Fiches PDF' },
+  { id: 'courriers', num: '07', short: 'Courriers' },
   { id: 'photos', num: '08', short: 'Photos' },
   { id: 'citoyen', num: '09', short: 'Citoyens' },
 ]
@@ -581,7 +584,7 @@ const courrierSlides = [
 // Frise courriers et contrôles (chaîne de la fiche parcelle)
 const chaine = [
   { titre: 'Information du propriétaire (A)', tag: 'courrier', courrier: 'Information (A)' },
-  { titre: 'À contrôler', tag: 'à planifier', aide: 'La parcelle entre dans la file de contrôle : on planifie la visite et on prépare la fiche terrain.', champs: [['Date de contrôle prévue', 'à planifier'], ['Agent affecté', 'Police municipale / agent ONF'], ['Fiche parcelle', 'PDF avec carte et zones OLD'], ['Pré-diagnostic', 'estimation par images satellite']] },
+  { titre: 'À contrôler', tag: 'à planifier', aide: 'La parcelle entre dans la file de contrôle : on planifie la visite et on prépare la fiche terrain.', champs: [['Date de contrôle prévue', 'à planifier'], ['Agent affecté', 'Police municipale'], ['Fiche parcelle', 'PDF avec carte et zones OLD'], ['Pré-diagnostic', 'estimation par images satellite']] },
   { titre: 'Contrôlé une première fois', tag: 'contrôle', courrier: 'Avis de passage (D)', aide: 'Le propriétaire est prévenu de la visite, puis la parcelle est contrôlée sur le terrain.', champs: [['Date du contrôle', 'à renseigner'], ['Résultat', 'conforme / non conforme'], ['Photos géolocalisées', 'prises depuis le mobile']] },
   { titre: 'Contrôlé une seconde fois', tag: 'contrôle', aide: 'Nouveau passage après le délai laissé au propriétaire : on compare avec le premier contrôle.', champs: [['Date du second contrôle', 'à renseigner'], ['Résultat', 'conforme / non conforme'], ['Comparaison', 'photos avant / après']] },
   { titre: 'Mise en demeure', tag: 'procédure', courrier: 'Mise en demeure (E1)', aide: 'Si la parcelle reste non conforme, le maire met le propriétaire en demeure de réaliser les travaux.', champs: [['Délai accordé', 'à fixer par le maire'], ['Envoi', 'LRAR à chaque propriétaire']] },
@@ -655,6 +658,13 @@ function scrollTo(id) {
 }
 
 const active = ref('carte')
+const navEl = ref(null)
+// La pastille du module affiché reste visible dans la barre (utile sur petit écran)
+watch(active, (id) => {
+  const bar = navEl.value, btn = bar && bar.querySelector(`[data-nav="${id}"]`)
+  if (!bar || !btn) return
+  bar.scrollTo({ left: btn.offsetLeft - (bar.clientWidth - btn.clientWidth) / 2, behavior: 'smooth' })
+})
 let io = null
 function runCounters() {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches

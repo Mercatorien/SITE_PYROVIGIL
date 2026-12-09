@@ -64,6 +64,7 @@ const nav = [
   { to: '/prestations', label: 'Prestations' },
   { to: '/formations', label: 'Formations' },
   { to: '/pyrold', label: 'PyrOLD' },
+  { to: '/massifs', label: 'Accès aux massifs' },
   { to: '/reseau', label: 'Le Réseau' },
   { to: '/references', label: 'Expertise & Références' },
   { to: '/a-propos', label: 'Notre équipe' },
