@@ -35,7 +35,7 @@
     <section class="pt-12 sm:pt-16">
       <div class="container-x" v-reveal>
         <figure class="relative aspect-[16/9] sm:aspect-[5/2] rounded-xl overflow-hidden bg-brand-cream border border-brand-dark/10">
-          <img v-if="!photoError" :src="asset('/img/formations-terrain.jpg')"
+          <img v-if="!photoError" :src="asset('/img/formations-terrain.webp')"
             alt="Formation PyroVigil — mise en situation sur le terrain"
             class="absolute inset-0 w-full h-full object-cover" @error="photoError = true" />
           <figcaption v-if="!photoError" class="absolute bottom-0 inset-x-0 p-5 sm:p-6 bg-gradient-to-t from-brand-dark/70 to-transparent">
@@ -43,7 +43,7 @@
           </figcaption>
           <div v-else class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-brand-mid text-center px-4">
             <svg class="w-10 h-10 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="9" cy="9" r="1.4"/></svg>
-            <span class="font-mono text-[11px] uppercase tracking-wider">Photo terrain à venir — public/img/formations-terrain.jpg</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider">Photo terrain à venir — public/img/formations-terrain.webp</span>
           </div>
         </figure>
       </div>

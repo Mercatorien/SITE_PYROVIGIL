@@ -129,7 +129,7 @@ const fiches = reactive([
     livrable: "Du diagnostic de faisabilité en amont au dossier de « Défendabilité » complet : étude de danger, avis motivé, prescriptions à intégrer au dossier d'urbanisme.",
     atout: "la jurisprudence de la CAA de Marseille (2026) : un zonage d'aléa ne vaut pas présomption irréfragable ; une démonstration technique quantifiée renverse la charge de la preuve.",
     illustration: 'Carte d\'aléa avant / après travaux (Parc de Cavalaire, « fort à très fort » → « modéré »)',
-    img: '/img/prestations-01-defendabilite.jpg', imgError: false,
+    img: '/img/prestations-01-defendabilite.webp', imgError: false,
   },
   {
     titre: 'Plan communal de gestion des OLD (+ PyrOLD)',
@@ -149,7 +149,7 @@ const fiches = reactive([
     livrable: "Atlas des servitudes, inventaire des ouvrages (pistes, citernes, aires), dossiers de servitude prêts pour l'arrêté préfectoral.",
     atout: "la chaîne complète — analyse DFCI + montage foncier + notice environnementale — que peu d'acteurs réunissent.",
     illustration: 'Tracé d\'un ouvrage DFCI avec citernes et aires de retournement (E706 « Les Brugassières »)',
-    img: '/img/prestations-03-servitudes-dfci.jpg', imgError: false,
+    img: '/img/prestations-03-servitudes-dfci.webp', imgError: false,
   },
   {
     titre: 'OLD des opérateurs de réseaux & grands comptes',
@@ -159,7 +159,7 @@ const fiches = reactive([
     livrable: "Étude par site, CCTP-type, cartographie OLD, planning et clauses administratives, suivi des travaux.",
     atout: "un positionnement grands comptes (gestionnaires nationaux de l'eau, opérateurs télécoms) rare sur le marché, avec un guide méthodologique CCTP dédié (2026).",
     illustration: 'Point haut télécom / réservoir d\'eau en massif avec zone débroussaillée de contention',
-    img: '/img/prestation-04.png', imgError: false,
+    img: '/img/prestation-04.webp', imgError: false,
   },
   {
     titre: 'Assistance à maîtrise d\'ouvrage — travaux OLD',

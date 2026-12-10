@@ -37,7 +37,7 @@
               <!-- Photo — alterne gauche (pairs) / droite (impairs) -->
               <div class="md:col-span-4" :class="i % 2 === 1 ? 'md:order-2' : 'md:order-1'">
                 <div class="relative aspect-[4/5] max-md:max-w-[240px] rounded-lg overflow-hidden bg-white border border-brand-dark/10">
-                  <img v-if="!m.imgError" :src="asset('/img/equipe/' + m.slug + '.jpg')" :alt="m.nom"
+                  <img v-if="!m.imgError" :src="asset('/img/equipe/' + m.slug + '.webp')" :alt="m.nom"
                     class="absolute inset-0 w-full h-full object-cover" @error="m.imgError = true" />
                   <div v-else class="absolute inset-0 flex flex-col items-center justify-center gap-2">
                     <span class="font-display font-extrabold text-5xl text-brand-dark/20">{{ initials(m.nom) }}</span>
@@ -116,7 +116,7 @@
 <script setup>
 const initials = (nom) => nom.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
 
-// Photos dans public/img/equipe/<slug>.jpg (sinon → placeholder initiales).
+// Photos dans public/img/equipe/<slug>.webp (sinon → placeholder initiales).
 const groupes = reactive([
   {
     titre: 'Direction',

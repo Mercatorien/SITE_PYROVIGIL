@@ -110,10 +110,10 @@
                 <img :src="asset('/img/pyrold-dashboard-full.webp')" alt="PyrOLD — tableau de bord complet d'une commune"
                   loading="lazy" decoding="async" class="w-full block" />
               </div>
-              <div v-show="!dashScrolled" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent flex items-end justify-center pb-2.5">
-                <span class="font-mono text-[11px] text-brand-mid inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-brand-dark/10 shadow-sm scroll-hint">
-                  <svg class="w-3.5 h-3.5 scroll-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-                  faites défiler
+              <div v-show="!dashScrolled" class="pointer-events-none absolute inset-x-0 bottom-0 h-24 max-md:h-28 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-3">
+                <span class="font-mono text-[11px] max-md:text-[13px] max-md:font-semibold text-brand-mid max-md:text-brand-orange inline-flex items-center gap-2 px-3 py-1 max-md:px-4 max-md:py-2 rounded-full bg-white/95 border border-brand-dark/10 max-md:border-brand-orange/40 shadow-sm max-md:shadow-md scroll-hint">
+                  <svg class="w-3.5 h-3.5 max-md:w-4 max-md:h-4 scroll-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                  <span class="md:hidden">Faites défiler le tableau de bord</span><span class="max-md:hidden">faites défiler</span>
                 </span>
               </div>
             </div>
