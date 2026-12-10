@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-full h-full">
+  <div class="relative w-full h-full" :class="hero ? 'pointer-events-none select-none' : ''">
     <div ref="el" class="w-full h-full pyro-minimap" aria-label="Carte de démonstration PyrOLD — commune de Cuers (extrait)"></div>
 
     <!-- Invitation à interagir : s'estompe dès la première manipulation -->
@@ -110,7 +110,8 @@ onMounted(async () => {
     clearTimeout(resumeT)
     resumeT = setTimeout(() => { spin = true }, 4000)
   }
-  ;['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(ev => map.on(ev, onUser))
+  // hero : aucune interaction possible, la rotation ne s'interrompt jamais
+  if (!props.hero) ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(ev => map.on(ev, onUser))
   const spinFrame = () => {
     if (!map) return
     if (spin) map.setBearing(map.getBearing() + 0.09)

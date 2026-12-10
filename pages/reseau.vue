@@ -4,10 +4,6 @@
     <PageHero eyebrow="Réseau national PyroVigil" idx="04"
       title="Les référents du réseau"
       intro="Un interlocuteur unique par département, formé et appuyé en permanence par le bureau d'études central : voici les référents PyroVigil en poste sur votre territoire." />
-    <div class="container-x pt-8 flex flex-wrap gap-3">
-      <a href="#contact-reseau" class="btn btn-primary">Joindre le référent de mon secteur</a>
-      <a href="#candidater" class="inline-flex items-center px-5 py-2.5 rounded-lg border border-brand-dark/20 font-display font-semibold text-brand-dark hover:border-brand-orange hover:text-brand-orange transition">Candidater au réseau</a>
-    </div>
 
     <!-- Le réseau aujourd'hui -->
     <section class="section">

@@ -3,6 +3,9 @@
     <!-- Intro -->
     <section class="section pb-4 sm:pb-6">
       <div class="container-x max-w-3xl" v-reveal>
+        <p class="mb-12 pl-5 border-l-2 border-brand-orange text-lg sm:text-xl leading-relaxed text-brand-dark">
+          Pour une collectivité, gérer les OLD sur des milliers de parcelles n'est pas simple ! En moyenne, les communes possèdent <strong class="text-brand-orange-deep">{{ parcellesParCommune }}</strong> parcelles : autant de propriétaires à identifier, informer et relancer.
+        </p>
         <p class="eyebrow mb-3">— Notre réponse</p>
         <h2 class="h-section">Neuf modules pour piloter vos OLD, du bureau au terrain — et jusqu'au citoyen</h2>
         <p class="mt-5 text-brand-mid leading-relaxed">
@@ -97,14 +100,14 @@
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
             <div class="relative">
-              <div class="h-[380px] sm:h-[460px] overflow-y-auto no-scrollbar" @scroll="dashScrolled = true">
+              <div class="h-[380px] sm:h-[460px] overflow-y-auto thin-scroll" @scroll="dashScrolled = true">
                 <img :src="asset('/img/pyrold-dashboard-full.webp')" alt="PyrOLD — tableau de bord complet d'une commune"
                   loading="lazy" decoding="async" class="w-full block" />
               </div>
               <div v-show="!dashScrolled" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent flex items-end justify-center pb-2.5">
-                <span class="font-mono text-[11px] text-brand-mid inline-flex items-center gap-1.5 scroll-hint">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-                  faites défiler l'image
+                <span class="font-mono text-[11px] text-brand-mid inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-brand-dark/10 shadow-sm scroll-hint">
+                  <svg class="w-3.5 h-3.5 scroll-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                  faites défiler
                 </span>
               </div>
             </div>
@@ -151,7 +154,8 @@
       <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-5" v-reveal>
           <p class="eyebrow mb-3">04 — Pré-diagnostic de conformité</p>
-          <h3 class="h-section">Savoir où contrôler en premier, depuis le ciel</h3>
+          <h3 class="h-section">Des milliers de parcelles à contrôler, par où commencer ?</h3>
+          <p class="mt-4 text-lg font-semibold text-brand-orange-deep leading-snug">Savoir où contrôler en premier, depuis le ciel</p>
           <ul class="mt-7 space-y-3.5">
             <li v-for="p in prediag.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
@@ -164,6 +168,7 @@
         </div>
         <div class="lg:col-span-7" v-reveal="100">
           <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+            <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
             <img :src="asset('/img/pyrold-prediagnostic.webp')" alt="Carte PyrOLD : zones OLD colorées selon l'écart apparent à la conformité, parcelle C 3014 à 64 % d'écart apparent"
               loading="lazy" decoding="async" class="w-full h-56 sm:h-64 block object-cover object-[50%_35%]" />
           <div class="p-6 sm:p-8">
@@ -189,8 +194,7 @@
     <section id="terrain" class="section">
       <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="flex justify-center order-last lg:order-first" v-reveal="100">
-          <img :src="asset('/img/pyrold-showcase-mobile-cadre.webp')" alt="PyrOLD sur mobile — relevés de terrain géolocalisés"
-            loading="lazy" decoding="async" class="w-48 sm:w-56 drop-shadow-2xl" />
+          <PhoneCarousel :slides="terrainSlides" />
         </div>
         <div v-reveal>
           <p class="eyebrow mb-3">05 — Terrain (mobile &amp; tablette)</p>
@@ -265,7 +269,7 @@
             </ul></div>
           </div>
           <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
-            <ImageCarousel :slides="courrierSlides" contain />
+            <ImageCarousel :slides="courrierSlides" aspect="aspect-[2000/1024]" />
           </div>
         </div>
 
@@ -356,6 +360,7 @@
                 loading="lazy" decoding="async" class="w-full block" />
             </div>
             <div class="min-w-0 flex-1 rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+              <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
               <img :src="asset('/img/pyrold-photo-terrain.webp')" alt="PyrOLD sur ordinateur : une photo terrain géolocalisée sur la carte, avec sa date, son auteur et son commentaire"
                 loading="lazy" decoding="async" class="w-full block" />
               <p class="px-5 py-3 font-mono text-[11px] text-brand-mid border-t border-brand-dark/10">Exemple réel (démo de Cuers) — la photo est rattachée à sa position sur la carte, avec date, auteur et commentaire.</p>
@@ -441,6 +446,9 @@
 
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+
+// Nombre moyen de parcelles par commune (PACA, Occitanie, Nouvelle-Aquitaine), d'après la base cadastrale
+const parcellesParCommune = '3 320'
 
 const nav = [
   { id: 'carte', num: '01', short: 'Carte' },
@@ -549,7 +557,7 @@ const photos = {
 }
 const citoyen = {
   points: [
-    'Chaque propriétaire accède à sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse via le mode citoyen.',
+    'Chaque propriétaire accède aux OLD de sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse via le mode citoyen.',
     'Il voit ses obligations, la zone concernée, le zonage et les routes alentour, dans une version claire du mode Parcelle.',
     'Une parcelle sans OLD le dit explicitement, pour éviter les inquiétudes inutiles.',
   ],
@@ -572,6 +580,17 @@ const classesPrediag = [
   { c: '#fc8d59', l: '' },
   { c: '#d73027', l: '' },
   { c: '#a50026', l: 'Éloigné de la conformité' },
+]
+
+// Carrousel terrain (vues smartphone)
+const terrainSlides = [
+  { src: '/img/pyrold-showcase-mobile-cadre.webp', label: 'La carte des OLD sur le terrain' },
+  { src: '/img/pyrold-terrain-legende.webp', label: 'Légende & couches' },
+  { src: '/img/pyrold-terrain-outils.webp', label: 'Outils : mesure de distance, note géolocalisée' },
+  { src: '/img/pyrold-terrain-parcelle-carte.webp', label: 'Parcelle : zonage OLD sur la carte' },
+  { src: '/img/pyrold-terrain-parcelle-infos.webp', label: 'Parcelle : informations & suivi' },
+  { src: '/img/pyrold-terrain-releve.webp', label: 'Nouveau relevé : photo, position, catégorie' },
+  { src: '/img/pyrold-terrain-photo.webp', label: 'Photo terrain géolocalisée' },
 ]
 
 // Carrousel courriers
@@ -692,6 +711,14 @@ onBeforeUnmount(() => { io && io.disconnect() })
 </script>
 
 <style scoped>
+/* Ascenseur fin mais visible : indique que l'image défile */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgba(27,42,59,.35) transparent; }
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: rgba(27,42,59,.35); border-radius: 9999px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.scroll-arrow { animation: scroll-nudge 1.6s ease-in-out infinite; }
+@keyframes scroll-nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-arrow { animation: none; } }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 

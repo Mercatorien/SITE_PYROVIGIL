@@ -73,7 +73,6 @@
             <span class="text-sm text-brand-dark leading-relaxed">{{ g }}</span>
           </div>
         </div>
-        <p class="mt-6 font-mono text-[11px] text-brand-mid">Les dossiers de particuliers sont présentés de façon anonymisée. Références détaillées et contacts vérifiables sur demande.</p>
       </div>
     </section>
 
@@ -122,7 +121,7 @@ const categories = [
 
 const outils = [
   { nom: 'PyrOLD', url: 'https://pyrold.fr', desc: 'Gestion communale des OLD à la parcelle, déployée sur 52 départements.' },
-  { nom: 'CartOrange CCFF', url: 'https://ccff.alwaysdata.net', desc: 'Suivi en temps réel des patrouilles des Comités Communaux Feux de Forêts du Var.' },
+  { nom: 'CartOrange CCFF', url: 'https://ccff.alwaysdata.net', desc: 'Suivi en temps réel des patrouilles des Comités Communaux Feux de Forêts.' },
 ]
 
 const garanties = [

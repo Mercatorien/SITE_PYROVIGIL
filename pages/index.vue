@@ -284,9 +284,6 @@
             </div>
           </article>
         </div>
-        <p class="mt-8 font-mono text-[11px] text-brand-mid max-w-2xl leading-relaxed">
-          Les dossiers de particuliers sont présentés de façon anonymisée. Références détaillées et contacts vérifiables sur demande.
-        </p>
       </div>
     </section>
 
@@ -348,7 +345,7 @@ const outils = [
   { nom: 'PyrOLD', url: 'https://pyrold.fr', lien: 'pyrold.fr',
     desc: "Cartographie, calcul et suivi des OLD à l'échelle communale — jusqu'à la parcelle." },
   { nom: 'CartOrange CCFF', url: 'https://ccff.alwaysdata.net', lien: 'ccff.alwaysdata.net',
-    desc: 'Suivi en temps réel des patrouilles des Comités Communaux Feux de Forêts du Var.' },
+    desc: 'Suivi en temps réel des patrouilles des Comités Communaux Feux de Forêts.' },
 ]
 
 const prestations = [
@@ -385,7 +382,7 @@ const references = [
 const publics = [
   {
     cat: 'Collectivités',
-    sub: 'Communes, EPCI & services',
+    sub: 'Communes, EPCI & Départements',
     desc: "Pilotez OLD, PIDAF, PAC, PPRIF, RDDECI et « Défendabilité » à l'échelle de votre territoire. Anticipez la mise aux normes des voies d'accès et formez vos équipes techniques, urbanisme et police municipale.",
     tags: 'Plan communal OLD · formation',
     img: 'Garrigue provençale',
@@ -393,7 +390,7 @@ const publics = [
   {
     cat: 'Professionnels',
     sub: 'Gestionnaires de sites complexes',
-    desc: 'Syndics, ASL, ASA, AFUL, campings, PRL, parcs de loisirs, bailleurs sociaux, exploitants de towercos, parcs photovoltaïques ou éoliens : sécurisez vos sites avec une approche multi-volets — OLD, « Défendabilité », environnement, paysage.',
+    desc: 'Syndics, ASL, ASA, AFUL, campings, PRL, parcs de loisirs, bailleurs sociaux, gestionnaires de lignes électriques (basse, moyenne et haute tension), gestionnaires de réseau routier, exploitants de towercos, parcs photovoltaïques ou éoliens : sécurisez vos sites avec une approche multi-volets — OLD, « Défendabilité », environnement, paysage.',
     tags: 'Études complexes · DFCI · appui MOA',
     img: "Panache de fumée d'un feu de forêt",
   },

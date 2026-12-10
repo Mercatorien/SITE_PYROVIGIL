@@ -25,8 +25,14 @@
                 </ClientOnly>
                 <iframe v-else-if="f.iframe" :src="asset(f.iframe)" :title="f.titre" loading="lazy"
                   class="absolute inset-0 w-full h-full border-0"></iframe>
-                <img v-else-if="f.img && !f.imgError" :src="asset(f.img)" :alt="f.titre"
-                  class="absolute inset-0 w-full h-full object-cover" @error="f.imgError = true" />
+                <template v-else-if="f.img && !f.imgError">
+                  <div v-if="f.chrome" class="absolute inset-x-0 top-0 z-10 h-9 bg-brand-dark flex items-center gap-1.5 px-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span><span class="w-2.5 h-2.5 rounded-full bg-white/25"></span><span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                    <span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span>
+                  </div>
+                  <img :src="asset(f.img)" :alt="f.titre" class="absolute inset-x-0 bottom-0 w-full object-cover"
+                    :class="f.chrome ? 'top-9 h-[calc(100%-2.25rem)] ' + (f.imgPos || 'object-top') : 'top-0 h-full'" @error="f.imgError = true" />
+                </template>
                 <div v-else class="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center">
                   <span class="text-2xl opacity-50">🗺</span>
                   <span class="font-mono text-[11px] uppercase tracking-wider text-brand-mid/70 leading-relaxed">{{ f.illustration }}</span>
@@ -114,7 +120,7 @@ const fiches = reactive([
   {
     titre: 'Études de « Défendabilité » & permis de construire',
     desc: "Nous accompagnons acheteurs, constructeurs et pétitionnaires pour démontrer qu'un projet est défendable face au feu et obtenir, sauver ou débloquer une autorisation d'urbanisme.",
-    probleme: "100 % des communes varoises sont concernées par le risque incendie. À l'achat comme à l'instruction, un refus ou retrait de permis (R.111-2), un avis défavorable DDTM/SDIS ou des OLD non conformes sur les accès peuvent coûter de plusieurs dizaines à plusieurs centaines de milliers d'euros.",
+    probleme: "À l'achat comme à l'instruction, un refus ou retrait de permis (R.111-2), un avis défavorable DDTM/SDIS ou des OLD non conformes sur les accès peuvent coûter de plusieurs dizaines à plusieurs centaines de milliers d'euros.",
     methode: "Analyse d'aléa (subi/induit, méthode CEMAGREF), LiDAR HD (houppiers, combustible), vérification OLD, pyrorésistance des constructions, accès des engins et giration, DECI (dimensionnement citerne/PEI), mobilisation de la jurisprudence R.111-2.",
     livrable: "Du diagnostic de faisabilité en amont au dossier de « Défendabilité » complet : étude de danger, avis motivé, prescriptions à intégrer au dossier d'urbanisme.",
     atout: "la jurisprudence de la CAA de Marseille (2026) : un zonage d'aléa ne vaut pas présomption irréfragable ; une démonstration technique quantifiée renverse la charge de la preuve.",
@@ -125,7 +131,7 @@ const fiches = reactive([
     titre: 'Plan communal de gestion des OLD (+ PyrOLD)',
     desc: "Nous cartographions et outillons les obligations légales de débroussaillement de toute une commune, de la parcelle au pilotage.",
     probleme: "Le maire exerce la police spéciale des OLD (loi du 10 juillet 2023) ; sans vision des zonages, le contrôle est ingérable et la responsabilité engagée.",
-    methode: "Base de données communale, calcul des superpositions d'équidistances parcelle par parcelle, application web PyrOLD (hébergement + maintenance 12 mois inclus). Délais ≈ 5 semaines pour la cartographie, ≈ 3 mois pour l'analyse et la stratégie.",
+    methode: "Base de données communale, calcul des superpositions d'équidistances parcelle par parcelle, application web PyrOLD.",
     livrable: "Cartographie OLD géolocalisée, rapport de priorisation, application PyrOLD, exports PDF / Excel / KML, modèles de courriers automatisés.",
     atout: "l'aide de la Région PACA (50 %, plafonds 8 000 € en phase 1 / 18 000 € en phase 2), et notre transparence : le contrôle OLD n'est pas délégable à un prestataire privé — il relève du maire.",
     illustration: 'Aléa de superposition des OLD colorié par enjeu, avec fiches parcellaires',
@@ -159,7 +165,7 @@ const fiches = reactive([
     livrable: "CCTP, rapport d'analyse des offres, plan de phasage.",
     atout: null,
     illustration: 'Planning croisé des fenêtres réglementaires de travaux (accès massif + espèces protégées)',
-    img: '/img/pyrold-showcase-4.webp', imgError: false,
+    img: '/img/pyrold-courrier-carte.webp', chrome: true, imgPos: 'object-left-top', imgError: false,
   },
   {
     titre: 'Cartographie, SIG & LiDAR HD',
