@@ -1,8 +1,8 @@
 <template>
   <div>
     <PageHero eyebrow="PyrOLD.fr — notre plateforme" idx="03"
-      title="Piloter simplement vos Obligations Légales de Débroussaillement"
-      intro="L'application de gestion et de pilotage des OLD de l'échelle parcellaire jusqu'à l'échelle (inter-)communale en se basant sur la méthode de cartographie la plus conformes aux textes règlementaires.">
+      title="Piloter les obligations de débroussaillement de votre territoire, parcelle par parcelle"
+      intro="L'application de gestion et de pilotage des OLD, de la parcelle à l'échelle intercommunale. Notre cartographie suit la méthode la plus conforme aux textes réglementaires.">
       <!-- Relief (courbes de niveau) en fond à droite, estompé vers la gauche -->
       <template #bg>
         <img :src="asset('/img/courbes-niveau.webp')" alt="" aria-hidden="true"
@@ -56,7 +56,7 @@
       </figure>
     </section>
 
-    <CtaBand title="Voir PyrOLD sur votre commune" text="Une démonstration de 30 minutes, sur vos données réelles, gratuite et sans engagement." cta="Demander une démonstration" />
+    <CtaBand title="Voir PyrOLD sur vos données" text="Une démonstration de 30 minutes, sur vos données réelles, gratuite et sans engagement." cta="Demander une démonstration" />
   </div>
 </template>
 

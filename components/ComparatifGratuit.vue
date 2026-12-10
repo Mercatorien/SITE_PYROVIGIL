@@ -4,7 +4,7 @@
     <div class="container-x">
       <div v-reveal class="max-w-3xl mb-6 sm:mb-10">
         <p class="eyebrow mb-3">— En résumé</p>
-        <h2 class="h-section">Ce que PyrOLD fait, <span class="text-brand-orange-deep">et que le gratuit ne fait pas</span></h2>
+        <h2 class="h-section">Ce que le <span class="text-brand-orange-deep">gratuit ne fait pas</span></h2>
         <p class="mt-5 text-brand-mid leading-relaxed">
           Les « cartes gratuites » montrent uniquement où débroussailler à partir du bâti cadastré et des zonages d'urbanisme, à titre indicatif.
           Voici l'essentiel de ce que PyrOLD fait en plus.

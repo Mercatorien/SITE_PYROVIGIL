@@ -1,8 +1,8 @@
 <template>
   <div>
     <PageHero eyebrow="Organisme de formation" idx="02"
-      title="Formations professionnelles"
-      intro="Des formations courtes, denses et certifiantes, conçues par des praticiens du feu de forêt — pour les professionnels des espaces verts, de l'immobilier et les agents des collectivités." />
+      title="Se former au débroussaillement avec ceux qui le pratiquent"
+      intro="Les formateurs travaillent sur les OLD au quotidien. Pour les entreprises d'espaces verts, les agents immobiliers, les agents communaux et les élus. Organisme certifié Qualiopi." />
 
     <!-- Bandeau chiffres -->
     <section class="border-b border-brand-dark/10">
@@ -13,7 +13,7 @@
         </div>
       </div>
       <div class="container-x pb-8 -mt-2">
-        <p class="font-display font-medium text-brand-dark">Une seule méthode. Une réglementation maîtrisée. Des formations adaptées à chaque métier.</p>
+        <p class="font-display font-medium text-brand-dark">Une même méthode, quel que soit votre métier.</p>
       </div>
     </section>
 

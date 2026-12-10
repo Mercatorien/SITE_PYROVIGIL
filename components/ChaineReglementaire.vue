@@ -5,7 +5,7 @@
     <div class="container-x">
       <div v-reveal class="max-w-3xl mb-10">
         <p class="eyebrow mb-3">— Le problème</p>
-        <h2 class="h-section">Établir un zonage OLD fiable est loin d'être simple</h2>
+        <h2 class="h-section">Un zonage OLD conforme, c'est plus compliqué qu'il n'y paraît</h2>
         <p class="mt-5 text-brand-mid leading-relaxed">Du principe général à l'obligation sur le terrain, la règle passe par plusieurs niveaux, et chacun en modifie le calcul.</p>
       </div>
 

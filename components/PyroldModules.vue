@@ -226,7 +226,7 @@
       <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
         <div class="max-lg:contents lg:col-span-5" v-reveal>
           <div class="max-lg:order-1">          <p class="eyebrow mb-3">06 — Fiches PDF</p>
-          <h3 class="h-section">Une fiche réglementaire pour chaque parcelle</h3>
+          <h3 class="h-section">Une fiche pour chaque parcelle</h3>
           </div>
           <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.fiches = !open.fiches">{{ open.fiches ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
           <ul class="mt-7 space-y-3.5" :class="open.fiches ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
@@ -247,8 +247,12 @@
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">Fiche_OLD_83049_AE_0199.pdf</span></div>
             <div class="relative">
               <iframe :src="asset('/docs/Fiche_OLD_83049_AE_0199.pdf') + '#toolbar=0&view=FitH'" title="Fiche OLD — exemple (parcelle de Cuers)"
-                class="w-full h-[460px] sm:h-[560px] block bg-white"></iframe>
-              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-2.5">
+                class="hidden md:block w-full h-[560px] bg-white"></iframe>
+              <a :href="asset('/docs/Fiche_OLD_83049_AE_0199.pdf')" target="_blank" rel="noopener" class="md:hidden block relative" aria-label="Ouvrir la fiche PDF">
+                <img :src="asset('/img/pyrold-fiche-apercu.webp')" alt="Fiche OLD — exemple (parcelle de Cuers)" loading="lazy" class="w-full h-auto block" />
+                <span class="absolute inset-x-0 bottom-3 flex justify-center"><span class="btn btn-primary !py-2 !px-4 text-sm shadow-lg">Ouvrir la fiche PDF</span></span>
+              </a>
+              <div class="hidden md:flex pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/85 to-transparent items-end justify-center pb-2.5">
                 <span class="font-mono text-[11px] text-brand-mid inline-flex items-center gap-1.5 scroll-hint">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
                   faites défiler la fiche (2 pages)
@@ -300,12 +304,12 @@
               <!-- pastille : verte = faite, orange = en cours, creuse = à venir -->
               <button type="button" class="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center transition hover:scale-110 hover:ring-4 hover:ring-brand-orange/25 focus-visible:ring-4 focus-visible:ring-brand-orange/40 outline-none"
                 :class="fait(i) ? 'bg-brand-forest' : (i === courante ? 'bg-brand-orange' : 'bg-white border-2 border-brand-dark/20')"
-                :aria-label="(ouvert === i ? 'Replier : ' : 'Ouvrir : ') + e.titre" :aria-expanded="ouvert === i" @click="ouvert = ouvert === i ? -1 : i">
+                :aria-label="(ouvert === i ? 'Replier : ' : 'Ouvrir : ') + e.titre" :aria-expanded="ouvert === i" @click="choisir(i)">
                 <svg v-if="fait(i)" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 <span v-else-if="i === courante" class="w-2.5 h-2.5 rounded-full bg-white"></span>
               </button>
               <button type="button" class="w-full text-left rounded-lg -mx-2 px-2 py-1 hover:bg-brand-cream transition focus-visible:ring-2 focus-visible:ring-brand-orange outline-none"
-                :aria-expanded="ouvert === i" @click="ouvert = ouvert === i ? -1 : i">
+                :aria-expanded="ouvert === i" @click="choisir(i)">
                 <span class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span class="font-display text-lg leading-tight" :class="i === courante ? 'font-bold text-brand-dark' : (fait(i) ? 'font-semibold text-brand-dark' : 'font-semibold text-brand-dark/60')">{{ e.titre }}</span>
                   <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold" :class="tagCls[e.tag]">{{ e.tag }}</span>
@@ -383,7 +387,7 @@
         </div>
         <div class="max-lg:contents lg:col-span-5" v-reveal>
           <div class="max-lg:order-1">          <p class="eyebrow mb-3">08 — Photos géolocalisées</p>
-          <h3 class="h-section">Une preuve datée et localisée, prise sur le terrain</h3>
+          <h3 class="h-section">Photo datée, photo localisée : la preuve est prise sur place</h3>
           </div>
           <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.photos = !open.photos">{{ open.photos ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
           <ul class="mt-7 space-y-3.5" :class="open.photos ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
@@ -404,7 +408,7 @@
         <div class="grid lg:grid-cols-12 gap-5 lg:gap-16 items-start">
           <div class="max-lg:contents lg:col-span-5" v-reveal>
           <div class="max-lg:order-1">            <p class="eyebrow mb-3">09 — Mode citoyen</p>
-            <h3 class="h-section">Des habitants informés, une implication mesurée</h3>
+            <h3 class="h-section">Les habitants consultent leurs OLD</h3>
           </div>
             <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.citoyen = !open.citoyen">{{ open.citoyen ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
           <ul class="mt-7 space-y-3.5" :class="open.citoyen ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
@@ -664,6 +668,12 @@ const basculer = (i, k) => {
   envoye[i][k] = !envoye[i][k]
   cascade(i)
   if (fait(i) && i + 1 < chaine.length) ouvert.value = i + 1
+}
+// Clic sur une étape N : les étapes avant N passent en vert, N devient l'étape en cours ; un second clic la replie
+const choisir = (i) => {
+  if (ouvert.value === i) { ouvert.value = -1; return }
+  for (let j = 0; j < chaine.length; j++) marquer(j, j < i)
+  ouvert.value = i
 }
 const basculerValidation = (i) => { valide[i] = !valide[i]; cascade(i) }
 const reinit = () => {

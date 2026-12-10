@@ -69,7 +69,7 @@
       <div class="container-x grid lg:grid-cols-12 gap-10">
         <div class="lg:col-span-5" v-reveal>
           <p class="eyebrow mb-3">— Le bureau d'études</p>
-          <h2 class="h-section">Nous protégeons les personnes, les biens et les écosystèmes de l'incendie</h2>
+          <h2 class="h-section">Quarante-quatre ans de terrain forestier, pour protéger les personnes, les biens et les écosystèmes de l'incendie</h2>
           <div class="mt-8 sm:mt-10 hidden sm:block"><BurnedAreaChart /></div>
         </div>
         <div class="lg:col-span-7 lg:pl-2" v-reveal="80">
@@ -103,7 +103,7 @@
     <section class="section">
       <div class="container-x">
         <p class="eyebrow mb-3">— Nos outils en ligne</p>
-        <h2 class="h-section max-w-2xl">Des applications métier, accessibles directement</h2>
+        <h2 class="h-section max-w-2xl">Deux outils métier que nous avons créés pour nos clients</h2>
         <div class="grid sm:grid-cols-2 gap-px bg-brand-dark/10 border border-brand-dark/10 mt-8">
           <a v-for="o in outils" :key="o.nom" :href="o.url" target="_blank" rel="noopener"
             class="group bg-white p-8 hover:bg-brand-cream/50 transition">
@@ -124,7 +124,7 @@
         <div class="flex items-end justify-between gap-6 mb-6 sm:mb-10">
           <div>
             <p class="eyebrow mb-3">— Nos prestations</p>
-            <h2 class="h-section max-w-2xl">Du diagnostic réglementaire à l'action de terrain</h2>
+            <h2 class="h-section max-w-2xl">Défendabilité, plans OLD, permis de construire, servitudes : nos principaux dossiers</h2>
           </div>
           <NuxtLink to="/prestations" class="link-arrow hidden sm:inline-flex whitespace-nowrap">Tout voir
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
@@ -207,7 +207,7 @@
       <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="border-l-2 border-brand-orange pl-8" v-reveal>
           <p class="eyebrow mb-3">— Notre outil</p>
-          <h2 class="h-section">PyrOLD — pilotez vos OLD en ligne</h2>
+          <h2 class="h-section">PyrOLD, l'application de gestion des OLD</h2>
           <p class="mt-5 text-brand-mid leading-relaxed max-w-lg">
             Cartographie automatique parcelle par parcelle, suivi du débroussaillement, génération des courriers (mises en demeure, LRAR, saisines préfet), mode citoyen et exports en un clic. Hébergé en France, conforme RGPD.
           </p>
@@ -235,7 +235,7 @@
       <div class="container-x">
         <p class="eyebrow mb-3 !text-brand-orange-bright">— À qui l'on s'adresse</p>
         <h2 class="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight max-w-2xl">
-          Quatre publics, une même exigence de protection
+          Communes, professionnels, jardiniers, particuliers : chacun son besoin
         </h2>
         <!-- Mobile : un onglet par public, un seul panneau à la fois -->
         <div class="sm:hidden mt-8">
@@ -268,7 +268,7 @@
         <div class="flex items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <p class="eyebrow mb-3">— Ils nous font confiance</p>
-            <h2 class="h-section max-w-2xl">Références &amp; réalisations</h2>
+            <h2 class="h-section max-w-2xl">Nos réalisations</h2>
           </div>
           <NuxtLink to="/references" class="link-arrow hidden sm:inline-flex whitespace-nowrap">Toutes nos références
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
@@ -306,7 +306,7 @@
     <!-- ══ CTA FINAL ══ -->
     <section class="border-t border-brand-dark/10">
       <div class="container-x py-14 sm:py-28 text-center" v-reveal>
-        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-brand-dark">Parlons de votre commune</h2>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-brand-dark">Un projet ? Parlons-en</h2>
         <p class="mt-5 text-lg text-brand-mid max-w-xl mx-auto">Une démonstration gratuite et sans engagement de 30 minutes suffit à voir ce que PyroVigil peut changer.</p>
         <NuxtLink to="/contact" class="btn btn-primary mt-9">Demander une démonstration</NuxtLink>
       </div>

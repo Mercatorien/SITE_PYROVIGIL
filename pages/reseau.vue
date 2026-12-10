@@ -2,13 +2,13 @@
   <div>
     <!-- Hero -->
     <PageHero eyebrow="Réseau national PyroVigil" idx="04"
-      title="Les référents du réseau"
-      intro="Un interlocuteur unique par département, formé et appuyé en permanence par le bureau d'études central : voici les référents PyroVigil en poste sur votre territoire." />
+      title="Un référent près de chez vous, qui connaît vos arrêtés"
+      intro="Dans cinq départements, un professionnel du feu de forêt répond à vos questions. Il connaît le terrain et les services de l'État locaux, et s'appuie sur notre bureau d'études." />
 
     <!-- Le réseau aujourd'hui -->
     <section class="section">
       <div class="container-x">
-        <SectionHeader eyebrow="Le réseau aujourd'hui" title="Le réseau existant"
+        <SectionHeader eyebrow="Le réseau aujourd'hui" title="Où nous sommes déjà"
           intro="Le réseau PyroVigil est déjà opérationnel sur cinq départements. Chaque référent est votre interlocuteur unique sur son territoire : il connaît le terrain, les arrêtés préfectoraux locaux et les services de l'État de son secteur, avec l'appui permanent du bureau d'études central." />
 
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 mt-4">
@@ -64,7 +64,7 @@
     <!-- Candidater + ce que vous recevez -->
     <section id="candidater" class="section bg-brand-cream border-y border-brand-dark/10 scroll-mt-24">
       <div class="container-x">
-        <SectionHeader eyebrow="Rejoindre le réseau" title="Candidater au réseau"
+        <SectionHeader eyebrow="Rejoindre le réseau" title="Vous êtes de la profession ? Rejoignez-nous"
           intro="Techniciens forestiers confirmés, sapeurs-pompiers FDF3 à FDF5, professionnels DFCI : devenez le référent PyroVigil de votre département, avec les moyens du bureau d'études central derrière vous." />
 
         <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid mt-4 mb-6">Ce que vous recevez — les moyens du bureau d'études, à votre échelle</p>
@@ -81,7 +81,7 @@
     <!-- Profil des partenaires -->
     <section class="section">
       <div class="container-x">
-        <SectionHeader eyebrow="Qui recherchons-nous" title="Le profil des partenaires"
+        <SectionHeader eyebrow="Qui recherchons-nous" title="Qui nous cherchons"
           intro="Nous recrutons des professionnels expérimentés du feu de forêt et de la gestion forestière, capables de porter des études réglementaires exigeantes et une relation client de qualité." />
         <div class="grid md:grid-cols-2 gap-10 lg:gap-16 mt-4">
           <div v-reveal>

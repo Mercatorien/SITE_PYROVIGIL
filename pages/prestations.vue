@@ -2,7 +2,7 @@
   <div>
     <PageHero eyebrow="Nos prestations" idx="01"
       title="Du diagnostic réglementaire à l'action de terrain"
-      intro="PyroVigil couvre toute la chaîne : cartographier les obligations, étudier le risque, accompagner la collectivité, sécuriser un projet et former les équipes." />
+      intro="Nous travaillons pour les communes, les intercommunalités, les domaines et les particuliers. Chaque dossier part du terrain, jamais d'un modèle." />
 
     <!-- Les 8 fiches -->
     <section class="section">

@@ -5,7 +5,7 @@
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div class="lg:col-span-4" v-reveal>
           <p class="eyebrow mb-3">— Les enjeux pris en compte</p>
-          <h2 class="h-section">Quels enjeux génèrent une OLD ?</h2>
+          <h2 class="h-section">Ce qui crée une OLD</h2>
           <p class="mt-5 text-brand-mid leading-relaxed">
             Deux familles d'enjeux, dont les <span class="text-brand-dark font-semibold">distances</span> sont fixées par l'arrêté préfectoral.
             PyrOLD les prend toutes en compte dans le calcul du zonage.
