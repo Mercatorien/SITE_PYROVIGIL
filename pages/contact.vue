@@ -50,7 +50,7 @@
             </button>
           </form>
 
-          <div v-else class="border border-brand-orange/40 bg-brand-cream rounded-lg p-8" v-reveal>
+          <div v-else class="border border-brand-orange/40 bg-brand-cream rounded-lg p-6 sm:p-8" v-reveal>
             <h3 class="font-display font-bold text-xl text-brand-dark">Message envoyé</h3>
             <p class="mt-2 text-brand-mid">Merci, nous revenons vers vous rapidement. Pour une demande urgente, appelez-nous au 06 51 37 86 10.</p>
           </div>

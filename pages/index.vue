@@ -22,19 +22,19 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
         </NuxtLink>
       </div>
-      <div class="relative z-10 container-x pt-16 pb-20 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="relative z-10 container-x pt-10 pb-12 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 hero-intro">
-          <p class="eyebrow mb-6 fade-up" style="animation-delay:.05s">Experts en défense des forêts contre l'incendie</p>
-          <h1 class="font-display font-extrabold text-4xl sm:text-[3.4rem] leading-[1.06] tracking-tight text-brand-dark">
+          <p class="eyebrow mb-4 sm:mb-6 fade-up" style="animation-delay:.05s">Experts en défense des forêts contre l'incendie</p>
+          <h1 class="font-display font-extrabold text-[2.15rem] sm:text-[3.4rem] leading-[1.08] tracking-tight text-brand-dark">
             <span v-for="(t, i) in titreMots" :key="i" class="word-mask">
               <span class="word" :class="t.hl ? 'text-brand-orange' : ''"
                 :style="{ animationDelay: (0.15 + i * 0.03) + 's' }">{{ t.w }}</span>
             </span>
           </h1>
-          <p class="mt-7 text-lg text-brand-mid max-w-xl leading-relaxed fade-up" style="animation-delay:.62s">
+          <p class="mt-5 sm:mt-7 text-base sm:text-lg text-brand-mid max-w-xl leading-relaxed fade-up" style="animation-delay:.62s">
             Bureau d'études spécialisé en défense des forêts contre l'incendie, PyroVigil développe des outils de pointe — obligations de débroussaillement, cartographie de l'aléa, analyse LiDAR — au service des <span class="text-brand-dark font-semibold">collectivités</span>, des <span class="text-brand-dark font-semibold">professionnels</span> et des <span class="text-brand-dark font-semibold">particuliers</span>.
           </p>
-          <div class="mt-9 flex flex-wrap items-center gap-6 fade-up" style="animation-delay:.76s">
+          <div class="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 fade-up" style="animation-delay:.76s">
             <NuxtLink to="/contact" class="btn btn-primary">Demander une démonstration</NuxtLink>
             <NuxtLink to="/prestations" class="link-arrow">Découvrir nos prestations
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
@@ -53,10 +53,10 @@
 
     <!-- ══ CHIFFRES CLÉS ══ -->
     <section class="border-b border-brand-dark/10">
-      <div class="container-x grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-x divide-brand-dark/10">
-        <div v-for="s in stats" :key="s.label" class="py-10 px-6 first:pl-0">
+      <div class="container-x grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 md:gap-x-0 md:divide-x divide-brand-dark/10">
+        <div v-for="s in stats" :key="s.label" class="py-6 md:py-10 md:px-6 md:first:pl-0 border-b border-brand-dark/10 md:border-b-0 last:border-b-0 col-span-1 last:col-span-2 md:last:col-span-1">
           <p class="font-display font-extrabold tracking-tight"
-            :class="s.label2 ? 'text-2xl lg:text-[1.7rem] text-brand-orange' : 'text-4xl lg:text-[2.5rem] text-brand-dark'">
+            :class="s.label2 ? 'text-2xl lg:text-[1.7rem] text-brand-orange' : 'text-3xl sm:text-4xl lg:text-[2.5rem] text-brand-dark'">
             {{ s.value }}
           </p>
           <p class="mt-2 text-sm text-brand-mid leading-snug">{{ s.label }}</p>
@@ -70,24 +70,27 @@
         <div class="lg:col-span-5" v-reveal>
           <p class="eyebrow mb-3">— Le bureau d'études</p>
           <h2 class="h-section">Nous protégeons les personnes, les biens et les écosystèmes de l'incendie</h2>
-          <div class="mt-10"><BurnedAreaChart /></div>
+          <div class="mt-8 sm:mt-10 hidden sm:block"><BurnedAreaChart /></div>
         </div>
         <div class="lg:col-span-7 lg:pl-2" v-reveal="80">
           <p class="text-xl sm:text-2xl leading-relaxed text-brand-dark font-display font-medium">
             Le réchauffement climatique augmente la sévérité et le nombre des feux, et allonge les périodes de risque.
           </p>
-          <p class="mt-6 text-brand-mid leading-relaxed">
+          <p class="mt-6 text-brand-mid leading-relaxed" :class="plus ? '' : 'hidden lg:block'">
             À l'horizon 2050, la surface des forêts métropolitaines exposée à un risque incendie élevé pourrait progresser de près de <span class="text-brand-dark font-semibold">50 %</span> <span class="font-mono text-[11px] text-brand-mid">(Météo-France)</span>, avec une multiplication de feux « hors-normes » face auxquels le modèle français de lutte est jugé insuffisant, notamment au regard des enjeux humains, environnementaux et économiques.
           </p>
           <p class="mt-6 text-brand-mid leading-relaxed">
             <span class="text-brand-dark font-semibold">PyroVigil</span> est un bureau d'études spécialisé dans la résilience et la protection des personnes, des biens et des écosystèmes face aux feux de forêt. Composée de spécialistes issus de l'<span class="text-brand-dark font-semibold">ONF</span> et de la <span class="text-brand-dark font-semibold">DFCI</span>, notre équipe conseille et accompagne propriétaires et gestionnaires dans l'analyse du risque et la mise en sécurité, dans le respect des nombreuses réglementations en vigueur.
           </p>
-          <p class="mt-4 text-brand-mid leading-relaxed">
+          <p class="mt-4 text-brand-mid leading-relaxed" :class="plus ? '' : 'hidden lg:block'">
             Nous intervenons depuis l'étude du zonage des <span class="text-brand-dark font-semibold">Obligations Légales de Débroussaillement</span> jusqu'à l'étude technique détaillée d'aménagements accroissant fortement la résilience au feu. Nous accompagnons également acquéreurs, vendeurs et professionnels dans le diagnostic de conformité réglementaire et les attestations obligatoires, et assurons la formation des entreprises de jardins et d'espaces verts aux OLD.
           </p>
 
+          <button type="button" class="lg:hidden mt-5 link-arrow" @click="plus = !plus">{{ plus ? 'Réduire' : 'Lire la suite' }}</button>
+          <div class="sm:hidden mt-8"><BurnedAreaChart /></div>
+
           <!-- Engagement environnemental -->
-          <div class="mt-10 border-l-2 border-brand-forest pl-5">
+          <div class="mt-8 sm:mt-10 border-l-2 border-brand-forest pl-5">
             <p class="text-brand-dark leading-relaxed">
               Toutes nos préconisations intègrent la <span class="font-semibold">protection de l'environnement et des paysages</span> : nous protégeons aussi votre cadre de vie et sa biodiversité.
             </p>
@@ -118,7 +121,7 @@
     <!-- ══ NOS PRESTATIONS ══ -->
     <section class="section">
       <div class="container-x">
-        <div class="flex items-end justify-between gap-6 mb-10">
+        <div class="flex items-end justify-between gap-6 mb-6 sm:mb-10">
           <div>
             <p class="eyebrow mb-3">— Nos prestations</p>
             <h2 class="h-section max-w-2xl">Du diagnostic réglementaire à l'action de terrain</h2>
@@ -128,13 +131,9 @@
           </NuxtLink>
         </div>
 
-        <!-- # à compléter avec Patrick -->
-        <p class="mb-8 inline-block font-mono text-[11px] uppercase tracking-wider text-brand-orange border border-dashed border-brand-orange/40 bg-brand-orange/5 px-3 py-2">
-          # Contenu des prestations à compléter avec Patrick
-        </p>
 
         <NuxtLink v-for="(p, i) in prestations" :key="p.title" to="/prestations" v-reveal="i * 70"
-          class="group grid md:grid-cols-12 gap-4 md:gap-8 items-baseline py-7 border-t border-brand-dark/10 hover:bg-brand-cream/60 transition -mx-6 px-6">
+          class="group grid md:grid-cols-12 gap-4 md:gap-8 items-baseline py-5 sm:py-7 border-t border-brand-dark/10 hover:bg-brand-cream/60 transition -mx-5 px-5 sm:-mx-6 sm:px-6">
           <span class="idx md:col-span-1">{{ String(i + 1).padStart(2, '0') }}</span>
           <h3 class="md:col-span-4 font-display font-bold text-xl text-brand-dark group-hover:text-brand-orange transition">{{ p.title }}</h3>
           <p class="md:col-span-6 text-brand-mid leading-relaxed">{{ p.desc }}</p>
@@ -157,10 +156,10 @@
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
+        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
           <!-- 01 · PyrOLD : mini-carto live (ortho + parcelles + installations OLD) -->
-          <div v-reveal class="bg-white p-7 flex flex-col">
-            <div class="aspect-square overflow-hidden rounded-md border border-brand-dark/10 bg-brand-cream mb-6">
+          <div v-reveal class="bg-white p-5 sm:p-7 flex flex-col">
+            <div class="aspect-square overflow-hidden rounded-md border border-brand-dark/10 bg-brand-cream mb-6 max-sm:pointer-events-none">
               <ClientOnly>
                 <PyroldMiniMap />
                 <template #fallback>
@@ -179,7 +178,7 @@
           </div>
 
           <!-- 02 · Cartographie de l'aléa (image existante) -->
-          <div v-reveal="70" class="bg-white p-7 flex flex-col">
+          <div v-reveal="70" class="bg-white p-5 sm:p-7 flex flex-col">
             <div class="aspect-square overflow-hidden rounded-md border border-brand-dark/10 bg-brand-cream mb-6">
               <img :src="asset('/img/old-cuers.webp')" alt="Cartographie de l'aléa — commune de Cuers"
                 loading="lazy" decoding="async" class="w-full h-full object-cover" />
@@ -190,9 +189,9 @@
           </div>
 
           <!-- 03 · Analyse LiDAR : visualiseur interactif (iframe) -->
-          <div v-reveal="140" class="bg-white p-7 flex flex-col">
+          <div v-reveal="140" class="bg-white p-5 sm:p-7 flex flex-col">
             <div class="aspect-square overflow-hidden rounded-md border border-brand-dark/10 bg-brand-dark mb-6">
-              <iframe :src="asset('/lidar/index.html')" class="w-full h-full block border-0" loading="lazy"
+              <iframe :src="asset('/lidar/index.html')" class="w-full h-full block border-0 max-sm:pointer-events-none" loading="lazy"
                 title="Visualiseur LiDAR — nuage de points classé (Cuers)"></iframe>
             </div>
             <span class="idx">03</span>
@@ -235,11 +234,11 @@
     <section class="section bg-brand-dark text-white">
       <div class="container-x">
         <p class="eyebrow mb-3 !text-brand-orange-bright">— À qui l'on s'adresse</p>
-        <h2 class="font-display font-extrabold text-3xl sm:text-[2.6rem] leading-[1.1] tracking-tight max-w-2xl">
+        <h2 class="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight max-w-2xl">
           Quatre publics, une même exigence de protection
         </h2>
-        <div class="mt-14 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
-          <div v-for="(a, i) in publics" :key="a.cat" v-reveal="(i % 2) * 90" class="bg-brand-dark flex flex-col p-7">
+        <div class="mt-10 sm:mt-14 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+          <div v-for="(a, i) in publics" :key="a.cat" v-reveal="(i % 2) * 90" class="bg-brand-dark flex flex-col p-5 sm:p-7">
             <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright">{{ a.cat }}</span>
             <h3 class="mt-2 font-display font-bold text-xl text-white">{{ a.sub }}</h3>
             <p class="mt-3 text-sm text-white/60 leading-relaxed flex-1">{{ a.desc }}</p>
@@ -252,7 +251,7 @@
     <!-- ══ NOS RÉFÉRENCES ══ -->
     <section class="section bg-brand-cream border-y border-brand-dark/10">
       <div class="container-x">
-        <div class="flex items-end justify-between gap-6 mb-12">
+        <div class="flex items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <p class="eyebrow mb-3">— Ils nous font confiance</p>
             <h2 class="h-section max-w-2xl">Références &amp; réalisations</h2>
@@ -262,8 +261,8 @@
           </NuxtLink>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
-          <article v-for="(r, i) in references" :key="r.title" v-reveal="(i % 3) * 70" class="bg-white p-7 flex flex-col">
+        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
+          <article v-for="(r, i) in references" :key="r.title" v-reveal="(i % 3) * 70" class="bg-white p-5 sm:p-7 flex flex-col">
             <div class="flex h-1.5 mb-6 overflow-hidden rounded-full">
               <span v-for="c in r.palette" :key="c" class="flex-1" :style="{ background: c }"></span>
             </div>
@@ -289,8 +288,8 @@
 
     <!-- ══ CTA FINAL ══ -->
     <section class="border-t border-brand-dark/10">
-      <div class="container-x py-20 sm:py-28 text-center" v-reveal>
-        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-brand-dark">Parlons de votre commune</h2>
+      <div class="container-x py-14 sm:py-28 text-center" v-reveal>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-brand-dark">Parlons de votre commune</h2>
         <p class="mt-5 text-lg text-brand-mid max-w-xl mx-auto">Une démonstration gratuite et sans engagement de 30 minutes suffit à voir ce que PyroVigil peut changer.</p>
         <NuxtLink to="/contact" class="btn btn-primary mt-9">Demander une démonstration</NuxtLink>
       </div>
@@ -299,6 +298,8 @@
 </template>
 
 <script setup>
+const plus = ref(false)
+
 useSeoMeta({
   title: 'PyroVigil — Protéger ce qui compte face aux feux de forêt',
   ogTitle: 'PyroVigil — Experts DFCI & OLD',

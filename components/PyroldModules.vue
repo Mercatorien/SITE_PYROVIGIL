@@ -16,7 +16,7 @@
     </section>
 
     <!-- Navigation sticky des modules -->
-    <nav class="sticky top-20 lg:top-24 z-30 bg-white/85 backdrop-blur border-y border-brand-dark/10 relative">
+    <nav class="sticky top-16 sm:top-20 lg:top-24 z-30 bg-white/85 backdrop-blur border-y border-brand-dark/10 relative">
       <!-- dégradés : indiquent que la barre défile sur petit écran -->
       <span class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
       <span class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
@@ -31,20 +31,22 @@
 
     <!-- 01 · MODE CARTE -->
     <section id="carte" class="section overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">01 — Mode Carte</p>
+      <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+        <div class="lg:col-span-5 max-lg:contents" v-reveal>
+          <div class="max-lg:order-1"><p class="eyebrow mb-3">01 — Mode Carte</p>
           <h3 class="h-section">Visualiser d'un coup d'œil les OLD communales</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.carte = !open.carte">{{ open.carte ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.carte ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in carte.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in carte.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
         </div>
-        <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
+        <div class="lg:col-span-7 lg:-mr-8 max-lg:order-2" v-reveal="100">
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
             <img :src="asset('/img/pyrold-showcase-1.webp')" alt="PyrOLD — carte des OLD communales de Cuers"
@@ -56,21 +58,23 @@
 
     <!-- 02 · MODE PARCELLE (schéma interactif : équidistances) -->
     <section id="parcelle" class="section bg-brand-cream/50 border-y border-brand-dark/10">
-      <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="lg:order-last" v-reveal="100">
-          <p class="eyebrow mb-3">02 — Mode Parcelle</p>
+      <div class="container-x grid lg:grid-cols-2 gap-5 lg:gap-16 items-center">
+        <div class="lg:order-last max-lg:contents" v-reveal="100">
+          <div class="max-lg:order-1"><p class="eyebrow mb-3">02 — Mode Parcelle</p>
           <h3 class="h-section">Analyser les OLD d'une parcelle génératrice</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.parcelle = !open.parcelle">{{ open.parcelle ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.parcelle ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in parcelle.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in parcelle.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
         </div>
         <!-- Schéma des équidistances OLD (illustration, fondu sur les bords) -->
-        <div v-reveal>
+        <div class="max-lg:order-2" v-reveal>
           <img :src="asset('/img/pyrold-parcelle-schema.svg')"
             alt="Schéma des équidistances : plusieurs installations génératrices et leurs zones OLD de 50 m se recouvrant sur les parcelles tierces"
             loading="lazy" decoding="async" class="w-full pyrold-parc-img" />
@@ -83,20 +87,22 @@
 
     <!-- 03 · MODE DASHBOARD (image scrollable) -->
     <section id="dashboard" class="section overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">03 — Mode Dashboard</p>
+      <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+        <div class="lg:col-span-5 max-lg:contents" v-reveal>
+          <div class="max-lg:order-1"><p class="eyebrow mb-3">03 — Mode Dashboard</p>
           <h3 class="h-section">Piloter le débroussaillement à l'échelle communale</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.dashboard = !open.dashboard">{{ open.dashboard ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.dashboard ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in dashboard.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in dashboard.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
         </div>
-        <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
+        <div class="lg:col-span-7 lg:-mr-8 max-lg:order-2" v-reveal="100">
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
             <div class="relative">
@@ -151,22 +157,24 @@
 
     <!-- 04 · PRÉ-DIAGNOSTIC DE CONFORMITÉ -->
     <section id="prediagnostic" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">04 — Pré-diagnostic de conformité</p>
+      <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+        <div class="lg:col-span-5 max-lg:contents" v-reveal>
+          <div class="max-lg:order-1"><p class="eyebrow mb-3">04 — Pré-diagnostic de conformité</p>
           <h3 class="h-section">Des milliers de parcelles à contrôler, par où commencer ?</h3>
           <p class="mt-4 text-lg font-semibold text-brand-orange-deep leading-snug">Savoir où contrôler en premier, depuis le ciel</p>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.prediagnostic = !open.prediagnostic">{{ open.prediagnostic ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.prediagnostic ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in prediag.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in prediag.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
-          <p class="mt-5 font-mono text-[11px] text-brand-mid">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
+          <p class="mt-5 font-mono text-[11px] text-brand-mid max-lg:order-5 max-lg:!mt-0">Indicatif : un contrôle sur place reste nécessaire pour constater la conformité.</p>
         </div>
-        <div class="lg:col-span-7" v-reveal="100">
+        <div class="lg:col-span-7 max-lg:order-2" v-reveal="100">
           <div class="rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
             <img :src="asset('/img/pyrold-prediagnostic.webp')" alt="Carte PyrOLD : zones OLD colorées selon l'écart apparent à la conformité, parcelle C 3014 à 64 % d'écart apparent"
@@ -192,19 +200,21 @@
 
     <!-- 05 · TERRAIN -->
     <section id="terrain" class="section">
-      <div class="container-x grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="flex justify-center order-last lg:order-first" v-reveal="100">
+      <div class="container-x grid lg:grid-cols-2 gap-5 lg:gap-16 items-center">
+        <div class="flex justify-center max-lg:order-2 lg:order-first" v-reveal="100">
           <PhoneCarousel :slides="terrainSlides" />
         </div>
-        <div v-reveal>
-          <p class="eyebrow mb-3">05 — Terrain (mobile &amp; tablette)</p>
+        <div class="max-lg:contents" v-reveal>
+          <div class="max-lg:order-1">          <p class="eyebrow mb-3">05 — Terrain (mobile &amp; tablette)</p>
           <h3 class="h-section">Des relevés de terrain, sans ressaisie</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.terrain = !open.terrain">{{ open.terrain ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.terrain ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in terrain.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in terrain.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
         </div>
@@ -213,24 +223,26 @@
 
     <!-- 06 · FICHES PDF -->
     <section id="fiches" class="section border-t border-brand-dark/10 overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">06 — Fiches PDF</p>
+      <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+        <div class="max-lg:contents lg:col-span-5" v-reveal>
+          <div class="max-lg:order-1">          <p class="eyebrow mb-3">06 — Fiches PDF</p>
           <h3 class="h-section">Une fiche réglementaire pour chaque parcelle</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.fiches = !open.fiches">{{ open.fiches ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.fiches ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in fiches.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in fiches.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
-          <a :href="asset('/docs/Fiche_OLD_83049_AE_0199.pdf')" target="_blank" rel="noopener" class="btn btn-ghost mt-8 inline-flex items-center gap-2">
+          <a :href="asset('/docs/Fiche_OLD_83049_AE_0199.pdf')" target="_blank" rel="noopener" class="btn btn-ghost mt-8 max-lg:mt-0 max-lg:order-5 justify-self-start inline-flex items-center gap-2">
             Ouvrir la fiche exemple (PDF)
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
           </a>
         </div>
-        <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
+        <div class="lg:col-span-7 lg:-mr-8 max-lg:order-2" v-reveal="100">
           <div class="rounded-lg overflow-hidden border border-brand-dark/15 shadow-2xl bg-white">
             <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">Fiche_OLD_83049_AE_0199.pdf</span></div>
             <div class="relative">
@@ -252,23 +264,25 @@
     <!-- 07 · MODULE COURRIERS -->
     <section id="courriers" class="section bg-brand-cream/50 border-y border-brand-dark/10 overflow-hidden">
       <div class="container-x">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div class="lg:col-span-5" v-reveal>
-            <p class="eyebrow mb-3">07 — Module Courriers</p>
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+          <div class="max-lg:contents lg:col-span-5" v-reveal>
+          <div class="max-lg:order-1">            <p class="eyebrow mb-3">07 — Module Courriers</p>
             <h3 class="h-section">De la génération du courrier au suivi de la procédure</h3>
             <p class="mt-4 text-brand-mid leading-relaxed">
               L'OLD sur les fonds d'autrui impose une procédure écrite formalisée. PyrOLD la génère et la pilote de bout en bout.
             </p>
-            <ul class="mt-6 space-y-3.5">
+          </div>
+            <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.courriers = !open.courriers">{{ open.courriers ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-6 space-y-3.5" :class="open.courriers ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
               <li v-for="p in courriers.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
                 <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
               </li>
             </ul>
-            <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+            <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
               <li v-for="b in courriers.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
             </ul></div>
           </div>
-          <div class="lg:col-span-7 lg:-mr-8" v-reveal="100">
+          <div class="lg:col-span-7 lg:-mr-8 max-lg:order-2" v-reveal="100">
             <ImageCarousel :slides="courrierSlides" aspect="aspect-[2000/1024]" />
           </div>
         </div>
@@ -351,15 +365,15 @@
 
     <!-- 08 · PHOTOS GÉOLOCALISÉES -->
     <section id="photos" class="section border-t border-brand-dark/10 overflow-hidden">
-      <div class="container-x grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div class="lg:col-span-7 order-last lg:order-first" v-reveal="100">
+      <div class="container-x grid lg:grid-cols-12 gap-5 lg:gap-16 items-center">
+        <div class="lg:col-span-7 max-lg:order-2 lg:order-first" v-reveal="100">
           <div class="flex flex-col sm:flex-row sm:items-center gap-6">
             <!-- Même photo prise et consultée sur smartphone (à gauche du PC, sans superposition) -->
             <div class="flex-none mx-auto sm:mx-0 w-40 lg:w-44 rounded-[1.6rem] border-[5px] border-brand-dark shadow-2xl overflow-hidden bg-brand-dark">
               <img :src="asset('/img/pyrold-photo-terrain-mobile.webp')" alt="PyrOLD sur smartphone : la fiche d'une photo terrain géolocalisée"
                 loading="lazy" decoding="async" class="w-full block" />
             </div>
-            <div class="min-w-0 flex-1 rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
+            <div class="hidden sm:block min-w-0 flex-1 rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
               <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
               <img :src="asset('/img/pyrold-photo-terrain.webp')" alt="PyrOLD sur ordinateur : une photo terrain géolocalisée sur la carte, avec sa date, son auteur et son commentaire"
                 loading="lazy" decoding="async" class="w-full block" />
@@ -367,15 +381,17 @@
             </div>
           </div>
         </div>
-        <div class="lg:col-span-5" v-reveal>
-          <p class="eyebrow mb-3">08 — Photos géolocalisées</p>
+        <div class="max-lg:contents lg:col-span-5" v-reveal>
+          <div class="max-lg:order-1">          <p class="eyebrow mb-3">08 — Photos géolocalisées</p>
           <h3 class="h-section">Une preuve datée et localisée, prise sur le terrain</h3>
-          <ul class="mt-7 space-y-3.5">
+          </div>
+          <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.photos = !open.photos">{{ open.photos ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.photos ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
             <li v-for="p in photos.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
               <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
             </li>
           </ul>
-          <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+          <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
             <li v-for="b in photos.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
           </ul></div>
         </div>
@@ -385,24 +401,26 @@
     <!-- 09 · MODE CITOYEN -->
     <section id="citoyen" class="section overflow-hidden">
       <div class="container-x">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div class="lg:col-span-5" v-reveal>
-            <p class="eyebrow mb-3">09 — Mode citoyen</p>
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-16 items-start">
+          <div class="max-lg:contents lg:col-span-5" v-reveal>
+          <div class="max-lg:order-1">            <p class="eyebrow mb-3">09 — Mode citoyen</p>
             <h3 class="h-section">Des habitants informés, une implication mesurée</h3>
-            <ul class="mt-7 space-y-3.5">
+          </div>
+            <button type="button" class="md:hidden max-lg:order-3 link-arrow justify-self-start" @click="open.citoyen = !open.citoyen">{{ open.citoyen ? 'Masquer les fonctionnalités' : 'Voir les fonctionnalités' }}</button>
+          <ul class="mt-7 space-y-3.5" :class="open.citoyen ? 'max-lg:order-3' : 'max-md:hidden max-lg:order-3'">
               <li v-for="p in citoyen.points" :key="p" class="flex items-start gap-3 text-brand-dark leading-relaxed">
                 <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ p }}
               </li>
             </ul>
-            <div class="mt-7 border-l-2 border-brand-orange bg-brand-orange/5 px-5 py-4">
+            <div class="mt-7 max-lg:order-4 max-lg:!mt-0 border-l-2 border-brand-orange bg-brand-orange/5 px-5 py-4">
               <p class="font-display font-bold text-brand-dark">On mesure les connexions des citoyens</p>
               <p class="mt-1.5 text-brand-mid leading-relaxed">Les consultations en mode citoyen sont comptabilisées : vous savez si les habitants se saisissent de la démarche, et vous pouvez adapter votre communication.</p>
             </div>
-            <div class="besoin"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
+            <div class="besoin max-lg:order-4 max-lg:!mt-0"><p class="besoin-t">Réponse au besoin métier</p><ul class="space-y-2">
               <li v-for="b in citoyen.besoin" :key="b" class="flex gap-2 text-brand-dark leading-relaxed"><span class="text-brand-forest-deep">→</span>{{ b }}</li>
             </ul></div>
           </div>
-          <div class="lg:col-span-7 space-y-8" v-reveal="100">
+          <div class="lg:col-span-7 space-y-8 max-lg:order-2" v-reveal="100">
           <div class="grid sm:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
             <div v-for="e in etapesCitoyen" :key="e.n" class="bg-white p-6">
               <span class="idx">{{ e.n.padStart(2, '0') }}</span>
@@ -449,6 +467,8 @@ import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 
 // Nombre moyen de parcelles par commune (PACA, Occitanie, Nouvelle-Aquitaine), d'après la base cadastrale
 const parcellesParCommune = '3 320'
+
+const open = reactive({ carte: false, parcelle: false, dashboard: false, prediagnostic: false, terrain: false, fiches: false, courriers: false, photos: false, citoyen: false })
 
 const nav = [
   { id: 'carte', num: '01', short: 'Carte' },
@@ -673,7 +693,7 @@ const velauxStats = computed(() => [
 
 function scrollTo(id) {
   const el = document.getElementById(id)
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' })
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 640 ? 118 : 140), behavior: 'smooth' })
 }
 
 const active = ref('carte')

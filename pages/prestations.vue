@@ -8,7 +8,7 @@
     <section class="section">
       <div class="container-x">
         <SectionHeader eyebrow="Nos expertises" title="Huit domaines d'intervention" />
-        <div class="space-y-16 lg:space-y-24 mt-4">
+        <div class="space-y-12 lg:space-y-24 mt-4">
           <article v-for="(f, i) in fiches" :key="f.titre" v-reveal
             class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
@@ -16,7 +16,7 @@
             <div class="lg:col-span-5" :class="i % 2 === 1 ? 'lg:order-2' : ''">
               <img v-if="f.imgContain && f.img && !f.imgError" :src="asset(f.img)" :alt="f.titre"
                 class="w-full h-auto" @error="f.imgError = true" />
-              <div v-else class="relative aspect-[4/3] rounded-lg overflow-hidden bg-brand-cream border border-brand-dark/10">
+              <div v-else class="relative aspect-[16/10] sm:aspect-[4/3] rounded-lg overflow-hidden bg-brand-cream border border-brand-dark/10">
                 <ClientOnly v-if="f.map">
                   <PyroldMiniMap />
                   <template #fallback>
@@ -46,6 +46,8 @@
               <h3 class="mt-2 font-display font-bold text-2xl text-brand-dark leading-snug">{{ f.titre }}</h3>
               <p class="mt-3 text-brand-mid leading-relaxed">{{ f.desc }}</p>
 
+              <button type="button" class="md:hidden mt-4 link-arrow" @click="openF[i] = !openF[i]">{{ openF[i] ? 'Masquer le détail' : 'Voir le détail' }}</button>
+              <div :class="openF[i] ? '' : 'max-md:hidden'">
               <dl class="mt-6 space-y-4">
                 <div v-for="row in [['Problème', f.probleme], ['Méthode', f.methode], ['Livrable', f.livrable]]" :key="row[0]"
                   class="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4">
@@ -57,6 +59,7 @@
               <p v-if="f.atout" class="mt-5 border-l-2 border-brand-forest pl-4 text-sm text-brand-dark leading-relaxed">
                 <span class="font-semibold">Notre atout — </span>{{ f.atout }}
               </p>
+              </div>
             </div>
           </article>
         </div>
@@ -116,6 +119,7 @@
 </template>
 
 <script setup>
+const openF = reactive({})
 const fiches = reactive([
   {
     titre: 'Études de « Défendabilité » & permis de construire',

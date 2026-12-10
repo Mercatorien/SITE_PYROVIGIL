@@ -23,7 +23,7 @@ html {
 }
 
 @layer components {
-  .container-x { @apply max-w-container mx-auto px-6 sm:px-10; }
+  .container-x { @apply max-w-container mx-auto px-5 sm:px-10; }
 
   /* Boutons — angles nets, style éditorial */
   .btn {
@@ -46,9 +46,9 @@ html {
   }
   .idx { @apply font-mono text-sm font-semibold text-brand-orange; }
 
-  .section { @apply py-20 sm:py-28; }
+  .section { @apply py-14 sm:py-24 lg:py-28; }
   .h-section {
-    @apply font-display font-extrabold text-3xl sm:text-[2.6rem] leading-[1.1] text-brand-dark tracking-tight;
+    @apply font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] text-brand-dark tracking-tight;
   }
 
   /* Filet fin structurant */
@@ -91,4 +91,17 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+}
+
+
+/* ── Mobile : rangées de cartes à faire défiler horizontalement ─────────── */
+@media (max-width: 639px) {
+  .snap-row {
+    display: flex !important; gap: .75rem !important; overflow-x: auto; scroll-snap-type: x mandatory;
+    background: transparent !important; border: 0 !important;
+    margin-inline: -1.25rem; padding: 0 1.25rem .5rem; scrollbar-width: none;
+  }
+  .snap-row::-webkit-scrollbar { display: none; }
+  .snap-row > * { flex: 0 0 84%; scroll-snap-align: start; border: 1px solid rgba(27, 42, 59, .12); }
+  .snap-row-dark > * { border-color: rgba(255, 255, 255, .14); }
 }

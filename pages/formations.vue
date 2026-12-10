@@ -67,7 +67,7 @@
       <div class="container-x">
         <SectionHeader eyebrow="Catalogue" title="Nos formations certifiantes" />
         <div class="space-y-px bg-brand-dark/10 border border-brand-dark/10 mt-4">
-          <article v-for="f in formations" :key="f.titre" class="bg-white p-8 lg:p-10 grid lg:grid-cols-12 gap-6 lg:gap-10">
+          <article v-for="f in formations" :key="f.titre" class="bg-white p-5 sm:p-8 lg:p-10 grid lg:grid-cols-12 gap-5 lg:gap-10">
             <div class="lg:col-span-3">
               <p class="font-display font-extrabold text-2xl text-brand-orange">{{ f.prix }}</p>
               <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid mt-1">{{ f.duree }}</p>

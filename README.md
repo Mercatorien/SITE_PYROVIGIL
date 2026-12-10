@@ -52,4 +52,4 @@ Le tracking stocke l'IP (donnée personnelle). À mentionner dans la politique d
 - Chiffres clés (`pages/index.vue` — `stats`)
 - Textes définitifs, visuels/captures, logos références, témoignage commune
 - **Équipe / CV** (dont Diana Jeannot, back-office) et **liste des outils** — depuis la plaquette
-- Pages restantes : /prestations, /formations, /pyrold, /reseau, /references, /a-propos, /contact + pages légales
+- Pages restantes : /prestations, /formations, /pyrold, /reseau, /references, /notre-equipe, /contact + pages légales

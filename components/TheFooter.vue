@@ -1,8 +1,8 @@
 <template>
   <footer class="bg-brand-dark text-white/80">
-    <div class="container-x py-14 grid gap-10 md:grid-cols-4">
+    <div class="container-x py-10 sm:py-14 grid gap-x-6 gap-y-9 grid-cols-2 md:grid-cols-4 md:gap-10">
       <!-- Marque -->
-      <div class="md:col-span-1">
+      <div class="col-span-2 md:col-span-1">
         <img :src="asset('/logo-pyrovigil.png')" alt="PyroVigil" class="h-10 w-auto bg-white rounded-lg p-1.5" />
         <p class="mt-4 text-sm leading-relaxed text-white/60">
           Bureau d'études spécialisé en protection contre les feux de forêt et Obligations Légales de Débroussaillement.
@@ -17,7 +17,7 @@
       <!-- Navigation -->
       <div>
         <h3 class="font-display font-semibold text-white text-sm mb-4">Explorer</h3>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-3 md:space-y-2.5 text-sm">
           <li v-for="l in nav" :key="l.to"><NuxtLink :to="l.to" class="hover:text-brand-orange-bright transition">{{ l.label }}</NuxtLink></li>
         </ul>
       </div>
@@ -25,16 +25,16 @@
       <!-- Ressources / légal -->
       <div>
         <h3 class="font-display font-semibold text-white text-sm mb-4">Ressources &amp; légal</h3>
-        <ul class="space-y-2.5 text-sm">
-          <li><NuxtLink to="/faq" class="hover:text-brand-orange-bright transition">FAQ — Questions fréquentes</NuxtLink></li>
+        <ul class="space-y-3 md:space-y-2.5 text-sm">
+          <li><NuxtLink to="/faq" class="hover:text-brand-orange-bright transition">FAQ</NuxtLink></li>
           <li><NuxtLink to="/mentions-legales" class="hover:text-brand-orange-bright transition">Mentions légales</NuxtLink></li>
-          <li><NuxtLink to="/confidentialite" class="hover:text-brand-orange-bright transition">Confidentialité (RGPD)</NuxtLink></li>
+          <li><NuxtLink to="/confidentialite" class="hover:text-brand-orange-bright transition">Confidentialité</NuxtLink></li>
           <li><NuxtLink to="/cgv" class="hover:text-brand-orange-bright transition">CGV</NuxtLink></li>
         </ul>
       </div>
 
       <!-- Contact -->
-      <div>
+      <div class="col-span-2 md:col-span-1">
         <h3 class="font-display font-semibold text-white text-sm mb-4">Contact</h3>
         <ul class="space-y-2.5 text-sm text-white/70">
           <li><a href="tel:+33651378610" class="hover:text-brand-orange-bright">06 51 37 86 10</a></li>
@@ -67,7 +67,7 @@ const nav = [
   { to: '/massifs', label: 'Accès aux massifs' },
   { to: '/reseau', label: 'Le Réseau' },
   { to: '/references', label: 'Expertise & Références' },
-  { to: '/a-propos', label: 'Notre équipe' },
+  { to: '/notre-equipe', label: 'Notre équipe' },
   { to: '/contact', label: 'Contact' },
 ]
 </script>

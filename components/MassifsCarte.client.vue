@@ -1,13 +1,13 @@
 <template>
   <div class="grid lg:grid-cols-12 gap-5">
     <!-- ═════ Carte ═════ -->
-    <div class="lg:col-span-8 relative rounded-xl overflow-hidden border border-brand-dark/15 shadow-xl bg-brand-dark h-[520px] sm:h-[620px] lg:h-[680px]">
+    <div class="lg:col-span-8 relative rounded-xl overflow-hidden border border-brand-dark/15 shadow-xl bg-brand-dark h-[480px] sm:h-[620px] lg:h-[680px]">
       <div ref="el" class="absolute inset-0 massifs-map" aria-label="Carte des niveaux d'accès aux massifs forestiers"></div>
 
       <!-- Jour : aujourd'hui / demain -->
       <div class="absolute top-3 left-3 z-10 inline-flex rounded-full bg-white/95 backdrop-blur shadow-lg p-1" role="tablist" aria-label="Jour affiché">
         <button v-for="j in jours" :key="j.id" type="button" role="tab" :aria-selected="jour === j.id"
-          class="px-4 py-1.5 rounded-full text-left transition" :class="jour === j.id ? 'bg-brand-dark text-white' : 'text-brand-dark hover:bg-brand-cream'"
+          class="px-3.5 sm:px-4 py-1.5 rounded-full text-left transition" :class="jour === j.id ? 'bg-brand-dark text-white' : 'text-brand-dark hover:bg-brand-cream'"
           @click="basculer(j.id)">
           <span class="block text-xs font-bold leading-tight">{{ j.label }}</span>
           <span class="block font-mono text-[10px] leading-tight opacity-70">{{ j.date }}</span>
@@ -15,19 +15,19 @@
       </div>
 
       <!-- Fond de carte -->
-      <div class="absolute top-3 right-3 z-10 inline-flex rounded-full bg-white/95 backdrop-blur shadow-lg p-1 gap-0.5">
+      <div class="absolute top-[3.75rem] left-3 sm:top-3 sm:left-auto sm:right-3 z-10 inline-flex rounded-full bg-white/95 backdrop-blur shadow-lg p-1 gap-0.5">
         <button v-for="f in fondsListe" :key="f.id" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold transition"
           :class="fond === f.id ? 'bg-brand-orange text-white' : 'text-brand-dark hover:bg-brand-cream'" @click="changerFond(f.id)">{{ f.label }}</button>
       </div>
 
       <!-- Transparence -->
-      <label class="absolute bottom-3 left-3 z-10 rounded-lg bg-white/95 backdrop-blur shadow-lg px-3 py-2 text-[11px] font-mono text-brand-mid">
+      <label class="hidden sm:block absolute bottom-3 left-3 z-10 rounded-lg bg-white/95 backdrop-blur shadow-lg px-3 py-2 text-[11px] font-mono text-brand-mid">
         Transparence
         <input type="range" min="15" max="90" v-model.number="opacite" class="block w-32 accent-[#E8651A]" @input="appliquerOpacite" />
       </label>
 
       <!-- Légende de l'échelle du département ouvert -->
-      <div v-if="echelleAffichee" class="absolute bottom-3 right-3 z-10 max-w-[70%] rounded-lg bg-white/95 backdrop-blur shadow-lg px-3 py-2">
+      <div v-if="echelleAffichee" class="absolute bottom-3 left-3 right-3 sm:left-auto z-10 sm:max-w-[70%] rounded-lg bg-white/95 backdrop-blur shadow-lg px-3 py-2">
         <p class="text-[11px] font-bold text-brand-dark mb-1.5">Échelle — {{ echelleAffichee.nom }}</p>
         <div class="flex flex-wrap gap-x-3 gap-y-1">
           <span v-for="n in echelleAffichee.niveaux" :key="n.n" class="inline-flex items-center gap-1.5 text-[11px] text-brand-dark">
@@ -39,12 +39,12 @@
 
       <!-- État du chargement -->
       <Transition name="fade">
-        <div v-if="message" class="absolute top-16 left-1/2 -translate-x-1/2 z-10 max-w-[90%] rounded-lg bg-brand-dark/90 text-white backdrop-blur px-4 py-2.5 text-sm shadow-xl text-center">{{ message }}</div>
+        <div v-if="message" class="absolute top-28 sm:top-16 left-1/2 -translate-x-1/2 z-10 max-w-[90%] rounded-lg bg-brand-dark/90 text-white backdrop-blur px-4 py-2.5 text-sm shadow-xl text-center">{{ message }}</div>
       </Transition>
     </div>
 
     <!-- ═════ Panneau des départements ═════ -->
-    <aside class="lg:col-span-4 flex flex-col rounded-xl border border-brand-dark/15 bg-white shadow-xl overflow-hidden h-[520px] lg:h-[680px]">
+    <aside class="lg:col-span-4 flex flex-col rounded-xl border border-brand-dark/15 bg-white shadow-xl overflow-hidden h-[380px] sm:h-[460px] lg:h-[680px]">
       <div class="px-5 pt-5 pb-4 border-b border-brand-dark/10">
         <p class="font-mono text-[11px] uppercase tracking-wider text-brand-mid">Carte du {{ jourAffiche }}</p>
         <p class="mt-1 font-display font-bold text-brand-dark text-lg">{{ publies }} / {{ DEPTS.length }} départements publiés</p>

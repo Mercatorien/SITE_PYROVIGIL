@@ -44,7 +44,7 @@
       <div class="container-x">
         <SectionHeader eyebrow="Bien utiliser la carte" title="Trois choses à savoir" />
         <div class="grid md:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
-          <div v-for="(p, i) in reperes" :key="p.t" v-reveal="i * 70" class="bg-white p-8">
+          <div v-for="(p, i) in reperes" :key="p.t" v-reveal="i * 70" class="bg-white p-6 sm:p-8">
             <span class="idx">{{ String(i + 1).padStart(2, '0') }}</span>
             <h3 class="mt-3 font-display font-bold text-brand-dark">{{ p.t }}</h3>
             <p class="mt-2 text-brand-mid leading-relaxed">{{ p.d }}</p>
@@ -55,7 +55,7 @@
 
     <!-- Passerelle PyrOLD -->
     <section class="section">
-      <div class="container-x grid lg:grid-cols-12 gap-10 items-center bg-brand-dark text-white rounded-lg p-8 sm:p-12" v-reveal>
+      <div class="container-x grid lg:grid-cols-12 gap-10 items-center bg-brand-dark text-white rounded-lg p-6 sm:p-12" v-reveal>
         <div class="lg:col-span-8">
           <p class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright mb-3">— Se protéger du feu commence chez soi</p>
           <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">Le débroussaillement est une obligation légale, et la protection la plus efficace des personnes et des biens</h2>

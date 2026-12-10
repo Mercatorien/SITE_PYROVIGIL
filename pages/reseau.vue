@@ -121,7 +121,7 @@
 
     <!-- Contact réseau -->
     <section id="contact-reseau" class="scroll-mt-24">
-      <div class="container-x py-20 sm:py-24 text-center" v-reveal>
+      <div class="container-x py-14 sm:py-24 text-center" v-reveal>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-brand-dark">Un référent près de chez vous ?</h2>
         <p class="mt-5 text-lg text-brand-mid max-w-xl mx-auto">Dites-nous votre département : nous vous mettons en relation avec le référent de votre secteur, ou intervenons en direct depuis le bureau d'études central.</p>
         <NuxtLink to="/contact" class="btn btn-primary mt-9">Contacter le réseau</NuxtLink>

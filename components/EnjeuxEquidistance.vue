@@ -30,7 +30,7 @@
       </div>
 
       <!-- Différenciant : vraies équidistances -->
-      <div class="mt-16 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center bg-brand-dark text-white rounded-lg p-8 sm:p-12" v-reveal>
+      <div class="mt-10 sm:mt-16 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center bg-brand-dark text-white rounded-lg p-6 sm:p-12" v-reveal>
         <div class="lg:col-span-6">
           <p class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright mb-3">— Ce qui nous distingue</p>
           <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">Les vraies équidistances, là où les obligations se superposent</h3>
