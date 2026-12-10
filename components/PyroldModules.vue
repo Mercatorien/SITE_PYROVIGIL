@@ -9,7 +9,7 @@
         <p class="eyebrow mb-3">— Notre réponse</p>
         <h2 class="h-section">Neuf modules pour piloter vos OLD, du bureau au terrain — et jusqu'au citoyen</h2>
         <p class="mt-5 text-brand-mid leading-relaxed">
-          PyrOLD.fr calcule et cartographie les OLD de façon homogène et rejouable, paramétrée selon les
+          PyrOLD.fr calcule et cartographie les OLD en compatibilité avec les
           arrêtés préfectoraux en vigueur — puis vous donne les outils pour agir : courriers, pré-diagnostic de conformité, photos géolocalisées, information des citoyens.
         </p>
       </div>
