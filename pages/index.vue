@@ -32,7 +32,7 @@
             </span>
           </h1>
           <p class="mt-5 sm:mt-7 text-base sm:text-lg text-brand-mid max-w-xl leading-relaxed fade-up" style="animation-delay:.62s">
-            Bureau d'études spécialisé en défense des forêts contre l'incendie, PyroVigil développe des outils de pointe — obligations de débroussaillement, cartographie de l'aléa, analyse LiDAR — au service des <span class="text-brand-dark font-semibold">collectivités</span>, des <span class="text-brand-dark font-semibold">professionnels</span> et des <span class="text-brand-dark font-semibold">particuliers</span>.
+            Bureau d'études et centre de formation spécialisé en défense des forêts contre l'incendie, PyroVigil développe des outils de pointe — obligations de débroussaillement, cartographie de l'aléa, analyse LiDAR — au service des <span class="text-brand-dark font-semibold">collectivités</span>, des <span class="text-brand-dark font-semibold">professionnels</span> et des <span class="text-brand-dark font-semibold">particuliers</span>.
           </p>
           <div class="mt-7 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 fade-up" style="animation-delay:.76s">
             <NuxtLink to="/contact" class="btn btn-primary">Demander une démonstration</NuxtLink>
