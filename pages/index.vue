@@ -54,12 +54,12 @@
     <!-- ══ CHIFFRES CLÉS ══ -->
     <section class="border-b border-brand-dark/10">
       <div class="container-x grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 md:gap-x-0 md:divide-x divide-brand-dark/10">
-        <div v-for="s in stats" :key="s.label" class="py-6 md:py-10 md:px-6 md:first:pl-0 border-b border-brand-dark/10 md:border-b-0 last:border-b-0 col-span-1 last:col-span-2 md:last:col-span-1">
+        <div v-for="s in stats" :key="s.label" :class="s.mobileHide ? 'max-md:hidden' : ''" class="py-3.5 md:py-10 md:px-6 md:first:pl-0 border-b border-brand-dark/10 md:border-b-0 [&:nth-last-child(-n+2)]:border-b-0">
           <p class="font-display font-extrabold tracking-tight"
-            :class="s.label2 ? 'text-2xl lg:text-[1.7rem] text-brand-orange' : 'text-3xl sm:text-4xl lg:text-[2.5rem] text-brand-dark'">
+            :class="s.label2 ? 'text-xl md:text-2xl lg:text-[1.7rem] text-brand-orange' : 'text-2xl sm:text-4xl lg:text-[2.5rem] text-brand-dark'">
             {{ s.value }}
           </p>
-          <p class="mt-2 text-sm text-brand-mid leading-snug">{{ s.label }}</p>
+          <p class="mt-0.5 md:mt-2 text-xs md:text-sm text-brand-mid leading-snug">{{ s.label }}</p>
         </div>
       </div>
     </section>
@@ -237,7 +237,21 @@
         <h2 class="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight max-w-2xl">
           Quatre publics, une même exigence de protection
         </h2>
-        <div class="mt-10 sm:mt-14 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+        <!-- Mobile : un onglet par public, un seul panneau à la fois -->
+        <div class="sm:hidden mt-8">
+          <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Publics">
+            <button v-for="(a, i) in publics" :key="a.cat" type="button" role="tab" :aria-selected="pubActif === i"
+              class="rounded-lg px-3 py-2.5 text-left font-display font-semibold text-sm leading-tight transition border"
+              :class="pubActif === i ? 'bg-brand-orange border-brand-orange text-white' : 'border-white/20 text-white/80'"
+              @click="pubActif = i">{{ a.cat }}</button>
+          </div>
+          <div class="mt-5 rounded-lg bg-white/5 border border-white/10 p-5" :key="pubActif">
+            <h3 class="font-display font-bold text-xl text-white">{{ publics[pubActif].sub }}</h3>
+            <p class="mt-3 text-sm text-white/70 leading-relaxed">{{ publics[pubActif].desc }}</p>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright">{{ publics[pubActif].tags }}</p>
+          </div>
+        </div>
+        <div class="hidden sm:grid mt-10 sm:mt-14 sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
           <div v-for="(a, i) in publics" :key="a.cat" v-reveal="(i % 2) * 90" class="bg-brand-dark flex flex-col p-5 sm:p-7">
             <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright">{{ a.cat }}</span>
             <h3 class="mt-2 font-display font-bold text-xl text-white">{{ a.sub }}</h3>
@@ -261,7 +275,7 @@
           </NuxtLink>
         </div>
 
-        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
+        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10" @scroll.passive="onRefScroll">
           <article v-for="(r, i) in references" :key="r.title" v-reveal="(i % 3) * 70" class="bg-white p-5 sm:p-7 flex flex-col">
             <div class="flex h-1.5 mb-6 overflow-hidden rounded-full">
               <span v-for="c in r.palette" :key="c" class="flex-1" :style="{ background: c }"></span>
@@ -271,7 +285,7 @@
               <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-1 bg-brand-dark/5 text-brand-mid">{{ r.ter }}</span>
             </div>
             <h3 class="font-display font-bold text-lg text-brand-dark leading-snug">{{ r.title }}</h3>
-            <p class="mt-3 text-sm text-brand-mid leading-relaxed flex-1">{{ r.desc }}</p>
+            <p class="mt-3 text-sm text-brand-mid leading-relaxed flex-1 max-sm:line-clamp-5">{{ r.desc }}</p>
             <a v-if="r.link" :href="r.link" target="_blank" rel="noopener"
               class="group mt-3 inline-flex items-center gap-1.5 self-start font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep border border-brand-orange/40 hover:bg-brand-orange/10 transition px-2.5 py-1.5 rounded">
               {{ r.linkLabel || 'Voir l\'application' }}
@@ -282,6 +296,9 @@
               <span>{{ r.type }}</span><span>{{ r.year }}</span>
             </div>
           </article>
+        </div>
+        <div class="sm:hidden mt-3 flex justify-center gap-2" aria-hidden="true">
+          <span v-for="(r, i) in references" :key="i" class="h-1.5 rounded-full transition-all" :class="i === refIdx ? 'w-5 bg-brand-orange' : 'w-1.5 bg-brand-dark/20'"></span>
         </div>
       </div>
     </section>
@@ -299,6 +316,13 @@
 
 <script setup>
 const plus = ref(false)
+const pubActif = ref(0)
+const refIdx = ref(0)
+function onRefScroll(e) {
+  const el = e.target, first = el.firstElementChild
+  if (!first) return
+  refIdx.value = Math.min(references.length - 1, Math.round(el.scrollLeft / (first.getBoundingClientRect().width + 12)))
+}
 
 useSeoMeta({
   title: 'PyroVigil — Protéger ce qui compte face aux feux de forêt',
@@ -335,7 +359,7 @@ const motsCles = [
 
 const stats = [
   { value: '44', label: 'ans de terrain forestier, dont 25 dédiés à la DFCI' },
-  { value: '52', label: 'départements soumis aux OLD couverts' },
+  { value: '52', label: 'départements soumis aux OLD couverts', mobileHide: true },
   { value: '+400', label: 'expertises de bâtiments incendiés' },
   { value: '+200 km', label: 'de servitudes DFCI traitées' },
   { value: 'Qualiopi', label: 'organisme de formation certifié', label2: true },

@@ -10,8 +10,8 @@
 
     <!-- Chiffres -->
     <section class="border-b border-brand-dark/10 bg-white">
-      <div class="container-x grid grid-cols-2 md:grid-cols-4 divide-x divide-brand-dark/10">
-        <div v-for="c in chiffres" :key="c.l" class="py-7 px-5 first:pl-0">
+      <div class="container-x grid grid-cols-2 md:grid-cols-4 gap-x-6 md:gap-x-0 md:divide-x divide-brand-dark/10">
+        <div v-for="c in chiffres" :key="c.l" class="py-5 md:py-7 md:px-5 md:first:pl-0 border-b border-brand-dark/10 md:border-b-0 [&:nth-last-child(-n+2)]:border-b-0">
           <p class="font-display font-extrabold text-3xl text-brand-dark">{{ c.v }}</p>
           <p class="mt-1 text-sm text-brand-mid leading-snug">{{ c.l }}</p>
         </div>
