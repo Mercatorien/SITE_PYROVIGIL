@@ -65,7 +65,7 @@
     </section>
 
     <!-- ══ LE BUREAU D'ÉTUDES ══ -->
-    <section class="section">
+    <section class="section max-sm:!pb-4">
       <div class="container-x grid lg:grid-cols-12 gap-10">
         <div class="lg:col-span-5" v-reveal>
           <p class="eyebrow mb-3">— Le bureau d'études</p>
@@ -86,62 +86,16 @@
             Nous intervenons depuis l'étude du zonage des <span class="text-brand-dark font-semibold">Obligations Légales de Débroussaillement</span> jusqu'à l'étude technique détaillée d'aménagements accroissant fortement la résilience au feu. Nous accompagnons également acquéreurs, vendeurs et professionnels dans le diagnostic de conformité réglementaire et les attestations obligatoires, et assurons la formation des entreprises de jardins et d'espaces verts aux OLD.
           </p>
 
-          <button type="button" class="lg:hidden mt-5 link-arrow" @click="plus = !plus">{{ plus ? 'Réduire' : 'Lire la suite' }}</button>
-          <div class="sm:hidden mt-8"><BurnedAreaChart /></div>
+          <button type="button" class="lg:hidden mt-1 -mb-1 text-sm italic text-brand-mid/70 underline underline-offset-4 decoration-brand-mid/30" @click="plus = !plus">{{ plus ? 'Réduire' : 'Lire la suite' }}</button>
+          <div class="sm:hidden mt-12"><BurnedAreaChart /></div>
 
           <!-- Engagement environnemental -->
-          <div class="mt-8 sm:mt-10 border-l-2 border-brand-forest pl-5">
-            <p class="text-brand-dark leading-relaxed">
+          <div class="mt-10 sm:mt-10 mx-2 sm:mx-0 border-l-2 border-brand-forest pl-5 pr-2 sm:pr-0">
+            <p class="text-brand-dark leading-relaxed max-sm:italic max-sm:text-[0.95rem]">
               Toutes nos préconisations intègrent la <span class="font-semibold">protection de l'environnement et des paysages</span> : nous protégeons aussi votre cadre de vie et sa biodiversité.
             </p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ══ NOS OUTILS EN LIGNE ══ -->
-    <section class="section">
-      <div class="container-x">
-        <p class="eyebrow mb-3">— Nos outils en ligne</p>
-        <h2 class="h-section max-w-2xl">Deux outils métier que nous avons créés pour nos clients</h2>
-        <div class="grid sm:grid-cols-2 gap-px bg-brand-dark/10 border border-brand-dark/10 mt-8">
-          <a v-for="o in outils" :key="o.nom" :href="o.url" target="_blank" rel="noopener"
-            class="group bg-white p-8 hover:bg-brand-cream/50 transition">
-            <div class="flex items-center justify-between gap-4">
-              <h3 class="font-display font-bold text-xl text-brand-dark group-hover:text-brand-orange transition">{{ o.nom }}</h3>
-              <svg class="w-4 h-4 text-brand-mid group-hover:text-brand-orange transition flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
-            </div>
-            <p class="mt-3 text-brand-mid leading-relaxed">{{ o.desc }}</p>
-            <span class="mt-4 inline-block font-mono text-[11px] uppercase tracking-wider text-brand-orange">{{ o.lien }}</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ NOS PRESTATIONS ══ -->
-    <section class="section">
-      <div class="container-x">
-        <div class="flex items-end justify-between gap-6 mb-6 sm:mb-10">
-          <div>
-            <p class="eyebrow mb-3">— Nos prestations</p>
-            <h2 class="h-section max-w-2xl">Défendabilité, plans OLD, permis de construire, servitudes : nos principaux dossiers</h2>
-          </div>
-          <NuxtLink to="/prestations" class="link-arrow hidden sm:inline-flex whitespace-nowrap">Tout voir
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-          </NuxtLink>
-        </div>
-
-
-        <NuxtLink v-for="(p, i) in prestations" :key="p.title" to="/prestations" v-reveal="i * 70"
-          class="group grid md:grid-cols-12 gap-4 md:gap-8 items-baseline py-5 sm:py-7 border-t border-brand-dark/10 hover:bg-brand-cream/60 transition -mx-5 px-5 sm:-mx-6 sm:px-6">
-          <span class="idx md:col-span-1">{{ String(i + 1).padStart(2, '0') }}</span>
-          <h3 class="md:col-span-4 font-display font-bold text-xl text-brand-dark group-hover:text-brand-orange transition">{{ p.title }}</h3>
-          <p class="md:col-span-6 text-brand-mid leading-relaxed">{{ p.desc }}</p>
-          <span class="md:col-span-1 text-right text-brand-orange opacity-0 group-hover:opacity-100 transition">
-            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-          </span>
-        </NuxtLink>
-        <div class="border-t border-brand-dark/10"></div>
       </div>
     </section>
 
@@ -156,7 +110,7 @@
           </p>
         </div>
 
-        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10">
+        <div class="snap-row grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-dark/10 border border-brand-dark/10" @scroll.passive="onSuiteScroll">
           <!-- 01 · PyrOLD : mini-carto live (ortho + parcelles + installations OLD) -->
           <div v-reveal class="bg-white p-5 sm:p-7 flex flex-col">
             <div class="aspect-square overflow-hidden rounded-md border border-brand-dark/10 bg-brand-cream mb-6 max-sm:pointer-events-none">
@@ -199,6 +153,61 @@
             <p class="mt-3 text-brand-mid leading-relaxed">Biomasse par strate, structure verticale de la végétation et segmentation des houppiers des arbres.</p>
           </div>
         </div>
+        <div class="sm:hidden mt-3 flex items-center justify-between" aria-hidden="true">
+          <div class="flex gap-2">
+            <span v-for="i in 3" :key="i" class="h-1.5 rounded-full transition-all" :class="i - 1 === suiteIdx ? 'w-5 bg-brand-orange' : 'w-1.5 bg-brand-dark/20'"></span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-brand-mid transition-opacity" :class="suiteIdx < 2 ? 'opacity-100' : 'opacity-0'">
+            glissez pour voir les 3 outils
+            <svg class="w-3.5 h-3.5 nudge-x" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ NOS OUTILS EN LIGNE ══ -->
+    <section class="section">
+      <div class="container-x">
+        <p class="eyebrow mb-3">— Nos outils en ligne</p>
+        <h2 class="h-section max-w-2xl">Deux outils métier que nous avons créés pour nos clients</h2>
+        <div class="grid sm:grid-cols-2 gap-px bg-brand-dark/10 border border-brand-dark/10 mt-8">
+          <a v-for="o in outils" :key="o.nom" :href="o.url" target="_blank" rel="noopener"
+            class="group bg-white p-8 hover:bg-brand-cream/50 transition">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display font-bold text-xl text-brand-dark group-hover:text-brand-orange transition">{{ o.nom }}</h3>
+              <svg class="w-4 h-4 text-brand-mid group-hover:text-brand-orange transition flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+            </div>
+            <p class="mt-3 text-brand-mid leading-relaxed">{{ o.desc }}</p>
+            <span class="mt-4 inline-block font-mono text-[11px] uppercase tracking-wider text-brand-orange">{{ o.lien }}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ NOS PRESTATIONS ══ -->
+    <section class="section bg-brand-cream border-y border-brand-dark/10">
+      <div class="container-x">
+        <div class="flex items-end justify-between gap-6 mb-6 sm:mb-10">
+          <div>
+            <p class="eyebrow mb-3">— Nos prestations</p>
+            <h2 class="h-section max-w-2xl">Défendabilité, plans OLD, permis de construire, servitudes : nos principaux dossiers</h2>
+          </div>
+          <NuxtLink to="/prestations" class="link-arrow hidden sm:inline-flex whitespace-nowrap">Tout voir
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+          </NuxtLink>
+        </div>
+
+
+        <NuxtLink v-for="(p, i) in prestations" :key="p.title" to="/prestations" v-reveal="i * 70"
+          class="group grid md:grid-cols-12 gap-4 md:gap-8 items-baseline py-5 sm:py-7 border-t border-brand-dark/10 hover:bg-brand-cream/60 transition -mx-5 px-5 sm:-mx-6 sm:px-6">
+          <span class="idx md:col-span-1">{{ String(i + 1).padStart(2, '0') }}</span>
+          <h3 class="md:col-span-4 font-display font-bold text-xl text-brand-dark group-hover:text-brand-orange transition">{{ p.title }}</h3>
+          <p class="md:col-span-6 text-brand-mid leading-relaxed">{{ p.desc }}</p>
+          <span class="md:col-span-1 text-right text-brand-orange opacity-0 group-hover:opacity-100 transition">
+            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+          </span>
+        </NuxtLink>
+        <div class="border-t border-brand-dark/10"></div>
       </div>
     </section>
 
@@ -318,6 +327,12 @@
 const plus = ref(false)
 const pubActif = ref(0)
 const refIdx = ref(0)
+const suiteIdx = ref(0)
+function onSuiteScroll(e) {
+  const el = e.target, first = el.firstElementChild
+  if (!first) return
+  suiteIdx.value = Math.min(2, Math.max(0, Math.round(el.scrollLeft / (first.getBoundingClientRect().width + 12))))
+}
 function onRefScroll(e) {
   const el = e.target, first = el.firstElementChild
   if (!first) return
@@ -444,6 +459,9 @@ const pyroldFeatures = [
 </script>
 
 <style scoped>
+.nudge-x { animation: nudge-x 1.4s ease-in-out infinite; }
+@keyframes nudge-x { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .nudge-x { animation: none; } }
 /* Fondu vertical : la carte émerge du fond crème (bord gauche) */
 .hero-map-fade {
   background: linear-gradient(to right, #f5f3ee 0%, rgba(245, 243, 238, .75) 35%, rgba(245, 243, 238, 0) 100%);

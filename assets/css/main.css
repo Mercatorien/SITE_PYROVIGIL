@@ -99,9 +99,9 @@ html {
   .snap-row {
     display: flex !important; gap: .75rem !important; overflow-x: auto; scroll-snap-type: x mandatory;
     background: transparent !important; border: 0 !important;
-    margin-inline: -1.25rem; padding: 0 1.25rem .5rem; scrollbar-width: none;
+    margin-inline: -1.25rem; padding: 0 8vw .5rem; scrollbar-width: none;
   }
   .snap-row::-webkit-scrollbar { display: none; }
-  .snap-row > * { flex: 0 0 84%; scroll-snap-align: start; border: 1px solid rgba(27, 42, 59, .12); }
+  .snap-row > * { flex: 0 0 84vw; scroll-snap-align: center; scroll-snap-stop: always; border: 1px solid rgba(27, 42, 59, .12); }
   .snap-row-dark > * { border-color: rgba(255, 255, 255, .14); }
 }

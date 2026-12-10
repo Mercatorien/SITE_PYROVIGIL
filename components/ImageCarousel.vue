@@ -12,8 +12,6 @@
           loading="lazy" decoding="async"
           class="absolute inset-0 w-full h-full transition-opacity duration-700"
           :class="[i === current ? 'opacity-100' : 'opacity-0', contain ? 'object-contain' : 'object-cover']" />
-<button type="button" aria-label="Image précédente" class="hidden md:flex absolute top-1/2 -translate-y-1/2 left-3 w-9 h-9 items-center justify-center rounded-full bg-white/80 text-brand-dark shadow ring-1 ring-black/10 backdrop-blur opacity-0 group-hover/car:opacity-100 focus-visible:opacity-100 hover:bg-white transition" @click="prev"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" aria-label="Image suivante" class="hidden md:flex absolute top-1/2 -translate-y-1/2 right-3 w-9 h-9 items-center justify-center rounded-full bg-white/80 text-brand-dark shadow ring-1 ring-black/10 backdrop-blur opacity-0 group-hover/car:opacity-100 focus-visible:opacity-100 hover:bg-white transition" @click="next"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-brand-dark/70 to-transparent">
           <p class="font-mono text-[11px] uppercase tracking-wider text-white">{{ slides[current].label }}</p>
         </div>
@@ -25,6 +23,10 @@
         :aria-label="'Voir : ' + s.label" :aria-current="i === current"
         class="h-2 rounded-full transition-all"
         :class="i === current ? 'w-6 bg-brand-orange' : 'w-2 bg-brand-dark/20 hover:bg-brand-dark/40'"></button>
+      <div class="ml-auto flex items-center gap-2">
+        <button type="button" aria-label="Image précédente" class="inline-flex w-8 h-8 items-center justify-center rounded-full border border-brand-dark/20 text-brand-dark/70 hover:text-brand-orange hover:border-brand-orange transition" @click="prev"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Image suivante" class="inline-flex w-8 h-8 items-center justify-center rounded-full border border-brand-dark/20 text-brand-dark/70 hover:text-brand-orange hover:border-brand-orange transition" @click="next"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </div>
 </template>

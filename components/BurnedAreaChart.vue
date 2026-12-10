@@ -1,8 +1,8 @@
 <template>
   <figure v-reveal>
     <figcaption class="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-      <h3 class="font-display font-bold text-lg text-brand-dark">Surfaces brûlées par les feux de forêt en France métropolitaine</h3>
-      <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange">hectares / an</span>
+      <h3 class="font-display font-bold text-lg text-brand-dark">Une augmentation forte des surfaces brûlées</h3>
+      <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange">hectares brûlés / an</span>
     </figcaption>
 
     <div>
