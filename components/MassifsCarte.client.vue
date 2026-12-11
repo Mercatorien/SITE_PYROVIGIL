@@ -2,7 +2,17 @@
   <div class="grid lg:grid-cols-12 gap-5">
     <!-- ═════ Carte ═════ -->
     <div class="lg:col-span-8 relative rounded-xl overflow-hidden border border-brand-dark/15 shadow-xl bg-brand-dark h-[480px] sm:h-[620px] lg:h-[680px]">
-      <div ref="el" class="absolute inset-0 massifs-map" aria-label="Carte des niveaux d'accès aux massifs forestiers"></div>
+      <div ref="el" class="!absolute inset-0 massifs-map" aria-label="Carte des niveaux d'accès aux massifs forestiers"></div>
+
+      <!-- Filigrane : aucune carte publiée par les préfectures pour ce jour -->
+      <Transition name="fade">
+        <div v-if="nonPublie" class="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <div class="-rotate-[14deg] text-center px-4 select-none">
+            <p class="font-display font-extrabold uppercase tracking-wide text-white/85 text-2xl sm:text-4xl lg:text-5xl leading-tight [text-shadow:0_2px_14px_rgba(0,0,0,.7)]">Données non publiées<br>par les préfectures</p>
+            <p class="mt-3 inline-block max-w-[28rem] rounded-xl bg-brand-dark/80 px-3 py-1.5 font-mono text-[11px] sm:text-xs leading-snug text-white">Cartes du {{ jourAffiche }} pas encore diffusées — les massifs s'afficheront en couleur dès leur publication</p>
+          </div>
+        </div>
+      </Transition>
 
       <!-- Jour : aujourd'hui / demain -->
       <div class="absolute top-3 left-3 z-10 inline-flex rounded-full bg-white/95 backdrop-blur shadow-lg p-1" role="tablist" aria-label="Jour affiché">
@@ -145,6 +155,8 @@ const ouvert = ref('')
 const echelleAffichee = ref(null)
 const donnees = ref({ 0: {}, 1: {} })   // donnees[jour][code] = json | null (non publié) | undefined (réseau)
 const chargeFait = { 0: false, 1: false }
+const chargeOk = ref({ 0: false, 1: false })      // réactif : jour chargé
+const reseauHS = ref({ 0: false, 1: false })      // relais injoignable (≠ « non publié »)
 let map = null, popup = null, massifsGeo = null, maplibregl = null, survolId = null
 
 const fondsListe = [{ id: 'plan', label: 'Plan' }, { id: 'ortho', label: 'Photo' }, { id: 'clair', label: 'Clair' }]
@@ -176,6 +188,8 @@ const blocs = computed(() => {
   })
 })
 const publies = computed(() => { void donnees.value; return DEPTS.filter(c => donnees.value[jour.value][c.code]).length })
+// Filigrane : le jour est chargé, le relais répond, mais aucun département n'a publié
+const nonPublie = computed(() => chargeOk.value[jour.value] && !reseauHS.value[jour.value] && publies.value === 0)
 
 // ── Chargement des niveaux ───────────────────────────────────────────────
 async function fetchJSON(chemin) {
@@ -200,6 +214,8 @@ async function chargerJour(j) {
   chargeFait[j] = true
   const nb = DEPTS.filter(c => donnees.value[j][c.code]).length
   const hs = DEPTS.every(c => donnees.value[j][c.code] === undefined)
+  reseauHS.value[j] = hs
+  chargeOk.value[j] = true
   message.value = hs ? 'Niveaux momentanément inaccessibles. Réessayez dans quelques instants.'
     : (nb === 0 ? (j === 1 ? "Cartes du lendemain pas encore publiées — publication en fin d'après-midi (vers 18 h)."
       : "Cartes du jour pas encore publiées par les préfectures.") : '')
