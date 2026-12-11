@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pyro-admin
+Disallow: /a-propos
+
+Sitemap: https://pyrovigil.fr/sitemap.xml

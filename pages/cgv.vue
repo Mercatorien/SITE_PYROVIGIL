@@ -114,7 +114,7 @@
       <p>Signature du (des) consommateur(s) (uniquement en cas de notification sur papier) :</p>
       <p>Date :</p>
       <p>(*) Rayez la mention inutile.</p>
-      <p>—————————————————————————————————————</p>
+      <hr class="my-8 border-brand-border" />
       <p>A la CRAU, le 2 juillet 2026</p>
       <p>Diana JEANNOT, présidente de la SAS PYROVIGIL</p>
   </LegalPage>

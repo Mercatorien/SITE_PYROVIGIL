@@ -53,7 +53,12 @@ function makeHatch(size = 8, color = '#CC0000') {
 }
 
 // Chargement JSON avec nouvelles tentatives (réseau instable, redémarrage du serveur…)
-async function getJson(url, essais = 5) {
+// Cache partagé entre instances (l'accueil affiche 2 cartes : un seul téléchargement par fichier)
+function getJson(url, essais = 5) {
+  const cache = (window.__pyroGeo ||= {})
+  return (cache[url] ||= fetchJson(url, essais).catch((e) => { delete cache[url]; throw e }))
+}
+async function fetchJson(url, essais) {
   for (let i = 0; i < essais; i++) {
     try {
       const rep = await fetch(url)
