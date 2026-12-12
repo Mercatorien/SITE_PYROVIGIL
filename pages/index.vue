@@ -1,9 +1,15 @@
 <template>
   <div>
     <!-- ══ HERO ══ -->
-    <!-- PC (≥ lg) : le hero remplit exactement l'écran sous l'en-tête, comme une diapositive ; le bandeau de mots-clés apparaît en défilant -->
+    <!-- Le hero remplit exactement l'écran sous l'en-tête (mobile comme PC), comme une diapositive ; le bandeau de mots-clés apparaît en défilant -->
     <section class="relative overflow-hidden bg-brand-cream border-b border-brand-dark/10">
-      <div class="relative lg:min-h-[calc(100svh-97px)] lg:flex lg:items-center">
+      <div class="relative flex items-center min-h-[calc(100svh-65px)] sm:min-h-[calc(100svh-81px)] lg:min-h-[calc(100svh-97px)]">
+      <!-- Mobile / tablette : relief (courbes de niveau) et cône de propagation du feu en fond, en transparence derrière le texte -->
+      <div class="lg:hidden pointer-events-none select-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <img :src="asset('/img/courbes-niveau.webp')" alt="" class="absolute inset-0 w-full h-full object-cover object-right opacity-40" />
+        <div class="absolute -right-[18%] top-1/2 -translate-y-1/2 w-[135%] sm:w-[80%] aspect-square opacity-80"><HeroFireMap /></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-cream/50 via-brand-cream/20 to-brand-cream/50"></div>
+      </div>
       <!-- Carte des OLD plein cadre sur le tiers droit (extrait réel de la démo PyrOLD, Cuers), fondue vers la gauche -->
       <div class="hidden lg:block absolute inset-y-0 right-0 w-1/3 z-0 fade-up" style="animation-delay:.4s">
         <ClientOnly>

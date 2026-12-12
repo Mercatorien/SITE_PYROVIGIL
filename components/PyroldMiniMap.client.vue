@@ -18,7 +18,7 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 // hero : carte plein cadre — zonage plus lisible, centre décalé vers la droite (le bord gauche est fondu)
-const props = defineProps({ hero: Boolean })
+const props = defineProps({ hero: Boolean, compact: Boolean })   // compact : carte hero centrée (mobile), sans décalage vers la droite
 
 // Emprise de démonstration : Cuers (Var). Vue verrouillée autour de ce centre.
 const CENTER = [6.056850411428712, 43.249112930041576]
@@ -85,7 +85,7 @@ onMounted(async () => {
     maxZoom: 19,
     pitch: 38,
     interactive: !props.hero,   // hero : carte non manipulable (rotation lente automatique uniquement)
-    padding: props.hero ? { left: 140, top: 0, right: 0, bottom: 0 } : undefined,
+    padding: props.hero && !props.compact ? { left: 140, top: 0, right: 0, bottom: 0 } : undefined,
     maxBounds: BOUNDS,
     attributionControl: false,
     style: {
