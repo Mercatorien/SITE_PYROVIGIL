@@ -63,7 +63,7 @@
     </section>
 
     <!-- Formations certifiantes -->
-    <section class="section bg-brand-cream border-y border-brand-dark/10">
+    <section id="catalogue" class="section bg-brand-cream border-y border-brand-dark/10 scroll-mt-24">
       <div class="container-x">
         <SectionHeader eyebrow="Catalogue" title="Nos formations certifiantes" />
         <div class="space-y-px bg-brand-dark/10 border border-brand-dark/10 mt-4">

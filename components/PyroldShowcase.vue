@@ -21,9 +21,13 @@
     </div>
 
     <!-- Mockup mobile incrusté (le cadre du téléphone est déjà dans l'image) -->
+    <!-- Le téléphone défile en même temps que le navigateur (même index : vue mobile associée à chaque vue PC) -->
     <div class="absolute -bottom-8 -right-1 sm:-right-3 w-28 sm:w-32 drop-shadow-2xl pointer-events-none">
-      <img :src="asset(mobile)" alt="PyrOLD sur mobile — mode citoyen"
-        loading="lazy" decoding="async" class="w-full block" />
+      <div class="relative" style="aspect-ratio:700/1506">
+        <img v-for="(s, i) in slides" :key="s.mobile" :src="asset(s.mobile)" :alt="i === current ? s.mobileAlt : ''" :aria-hidden="i !== current"
+          loading="lazy" decoding="async" class="absolute inset-0 w-full h-full block transition-opacity duration-700"
+          :class="i === current ? 'opacity-100' : 'opacity-0'" />
+      </div>
     </div>
 
     <!-- Contrôles : puces -->
@@ -45,13 +49,12 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 // Vues du produit (captures Cuers démo) — ordre défini par l'utilisateur.
 const slides = [
-  { src: '/img/pyrold-showcase-1.webp', label: 'Cartographie des OLD & suivi de terrain', alt: 'PyrOLD — carte des OLD communales de Cuers' },
-  { src: '/img/pyrold-showcase-2.webp', label: 'Fiche parcelle : obligations & surfaces', alt: 'PyrOLD — fiche d’une parcelle génératrice' },
-  { src: '/img/pyrold-showcase-3.webp', label: 'Répartition & suivi du débroussaillement', alt: 'PyrOLD — répartition des surfaces et suivi du débroussaillement' },
-  { src: '/img/pyrold-showcase-4.webp', label: 'Tableau de bord communal', alt: 'PyrOLD — tableau de bord et statistiques communales' },
-  { src: '/img/pyrold-showcase-5.webp', label: 'Suivi des courriers (LRAR, préfet)', alt: 'PyrOLD — suivi et génération des courriers' },
+  { src: '/img/pyrold-showcase-1.webp', mobile: '/img/pyrold-showcase-mobile-cadre.webp', mobileAlt: 'La carte des OLD sur smartphone', label: 'Cartographie des OLD & suivi de terrain', alt: 'PyrOLD — carte des OLD communales de Cuers' },
+  { src: '/img/pyrold-showcase-2.webp', mobile: '/img/pyrold-terrain-parcelle-infos.webp', mobileAlt: 'PyrOLD sur smartphone : informations et suivi d’une parcelle', label: 'Fiche parcelle : obligations & surfaces', alt: 'PyrOLD — fiche d’une parcelle génératrice' },
+  { src: '/img/pyrold-showcase-3.webp', mobile: '/img/pyrold-terrain-parcelle-carte.webp', mobileAlt: 'PyrOLD sur smartphone : zonage OLD d’une parcelle sur la carte', label: 'Répartition & suivi du débroussaillement', alt: 'PyrOLD — répartition des surfaces et suivi du débroussaillement' },
+  { src: '/img/pyrold-showcase-4.webp', mobile: '/img/pyrold-terrain-outils.webp', mobileAlt: 'PyrOLD sur smartphone : outils de mesure et note géolocalisée', label: 'Tableau de bord communal', alt: 'PyrOLD — tableau de bord et statistiques communales' },
+  { src: '/img/pyrold-showcase-5.webp', mobile: '/img/pyrold-terrain-photo.webp', mobileAlt: 'PyrOLD sur smartphone : photo terrain géolocalisée', label: 'Suivi des courriers (LRAR, préfet)', alt: 'PyrOLD — suivi et génération des courriers' },
 ]
-const mobile = '/img/pyrold-showcase-mobile-cadre.webp'
 
 const current = ref(0)
 const paused = ref(false)

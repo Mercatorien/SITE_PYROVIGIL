@@ -1,8 +1,9 @@
 <template>
   <div>
     <!-- ══ HERO ══ -->
+    <!-- PC (≥ lg) : le hero remplit exactement l'écran sous l'en-tête, comme une diapositive ; le bandeau de mots-clés apparaît en défilant -->
     <section class="relative overflow-hidden bg-brand-cream border-b border-brand-dark/10">
-      <div class="relative">
+      <div class="relative lg:min-h-[calc(100svh-97px)] lg:flex lg:items-center">
       <!-- Carte des OLD plein cadre sur le tiers droit (extrait réel de la démo PyrOLD, Cuers), fondue vers la gauche -->
       <div class="hidden lg:block absolute inset-y-0 right-0 w-1/3 z-0 fade-up" style="animation-delay:.4s">
         <ClientOnly>
@@ -22,7 +23,7 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
         </NuxtLink>
       </div>
-      <div class="relative z-10 container-x pt-10 pb-12 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="relative z-10 container-x w-full pt-10 pb-12 sm:pt-24 sm:pb-28 lg:py-12 grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 hero-intro">
           <p class="eyebrow mb-4 sm:mb-6 fade-up" style="animation-delay:.05s">Experts en défense des forêts contre l'incendie</p>
           <h1 class="font-display font-extrabold text-[2.15rem] sm:text-[3.4rem] leading-[1.08] tracking-tight text-brand-dark">
@@ -240,10 +241,10 @@
     </section>
 
     <!-- ══ À QUI L'ON S'ADRESSE ══ -->
-    <section class="section bg-brand-dark text-white">
+    <section class="section bg-white border-y border-brand-dark/10">
       <div class="container-x">
-        <p class="eyebrow mb-3 !text-brand-orange-bright">— À qui l'on s'adresse</p>
-        <h2 class="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight max-w-2xl">
+        <p class="eyebrow mb-3">— À qui l'on s'adresse</p>
+        <h2 class="font-display font-extrabold text-brand-dark text-[1.75rem] sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight max-w-2xl">
           Communes, professionnels, jardiniers, particuliers : chacun son besoin
         </h2>
         <!-- Mobile : un onglet par public, un seul panneau à la fois -->
@@ -251,21 +252,39 @@
           <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Publics">
             <button v-for="(a, i) in publics" :key="a.cat" type="button" role="tab" :aria-selected="pubActif === i"
               class="rounded-lg px-3 py-2.5 text-left font-display font-semibold text-sm leading-tight transition border"
-              :class="pubActif === i ? 'bg-brand-orange border-brand-orange text-white' : 'border-white/20 text-white/80'"
+              :class="pubActif === i ? 'bg-brand-orange border-brand-orange text-white' : 'border-brand-dark/15 text-brand-dark/75 bg-brand-cream'"
               @click="pubActif = i">{{ a.cat }}</button>
           </div>
-          <div class="mt-5 rounded-lg bg-white/5 border border-white/10 p-5" :key="pubActif">
-            <h3 class="font-display font-bold text-xl text-white">{{ publics[pubActif].sub }}</h3>
-            <p class="mt-3 text-sm text-white/70 leading-relaxed">{{ publics[pubActif].desc }}</p>
-            <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright">{{ publics[pubActif].tags }}</p>
+          <div class="mt-5 rounded-lg bg-brand-cream border border-brand-dark/10 p-5" :key="pubActif">
+            <h3 class="font-display font-bold text-xl text-brand-dark">{{ publics[pubActif].sub }}</h3>
+            <p class="mt-3 text-sm text-brand-mid leading-relaxed">{{ publics[pubActif].desc }}</p>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep">Vos besoins</p>
+            <ul class="mt-2 space-y-2">
+              <li v-for="b in publics[pubActif].besoins" :key="b" class="flex gap-2.5 text-sm text-brand-dark/85 leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ b }}</li>
+            </ul>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep">Notre réponse</p>
+            <ul class="mt-2 space-y-2">
+              <li v-for="o in publics[pubActif].offres" :key="o.t"><NuxtLink :to="o.to" class="text-sm font-semibold text-brand-dark underline decoration-brand-dark/25 underline-offset-4 hover:decoration-brand-orange">{{ o.t }} →</NuxtLink></li>
+            </ul>
+            <NuxtLink :to="publics[pubActif].cta.to" class="btn btn-primary mt-6 w-full justify-center">{{ publics[pubActif].cta.label }}</NuxtLink>
           </div>
         </div>
-        <div class="hidden sm:grid mt-10 sm:mt-14 sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
-          <div v-for="(a, i) in publics" :key="a.cat" v-reveal="(i % 2) * 90" class="bg-brand-dark flex flex-col p-5 sm:p-7">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-bright">{{ a.cat }}</span>
-            <h3 class="mt-2 font-display font-bold text-xl text-white">{{ a.sub }}</h3>
-            <p class="mt-3 text-sm text-white/60 leading-relaxed flex-1">{{ a.desc }}</p>
-            <p class="mt-6 font-mono text-[11px] uppercase tracking-wider text-white/45">{{ a.tags }}</p>
+        <div class="hidden sm:grid mt-10 sm:mt-14 sm:grid-cols-2 gap-px bg-brand-dark/10 border border-brand-dark/10">
+          <div v-for="(a, i) in publics" :key="a.cat" v-reveal="(i % 2) * 90" class="bg-brand-cream flex flex-col p-5 sm:p-7">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep">{{ a.cat }}</span>
+            <h3 class="mt-2 font-display font-bold text-xl text-brand-dark">{{ a.sub }}</h3>
+            <p class="mt-3 text-sm text-brand-mid leading-relaxed">{{ a.desc }}</p>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep">Vos besoins</p>
+            <ul class="mt-2 space-y-1.5">
+              <li v-for="b in a.besoins" :key="b" class="flex gap-2.5 text-sm text-brand-dark/85 leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-orange flex-none"></span>{{ b }}</li>
+            </ul>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep">Notre réponse</p>
+            <ul class="mt-2 space-y-1.5 flex-1">
+              <li v-for="o in a.offres" :key="o.t"><NuxtLink :to="o.to" class="text-sm font-semibold text-brand-dark underline decoration-brand-dark/25 underline-offset-4 hover:decoration-brand-orange">{{ o.t }} →</NuxtLink></li>
+            </ul>
+            <NuxtLink :to="a.cta.to" class="link-arrow mt-6">{{ a.cta.label }}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -295,7 +314,12 @@
             </div>
             <h3 class="font-display font-bold text-lg text-brand-dark leading-snug">{{ r.title }}</h3>
             <p class="mt-3 text-sm text-brand-mid leading-relaxed flex-1 max-sm:line-clamp-5">{{ r.desc }}</p>
-            <a v-if="r.link" :href="r.link" target="_blank" rel="noopener"
+            <NuxtLink v-if="r.interne" :to="r.interne"
+              class="group mt-3 inline-flex items-center gap-1.5 self-start font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep border border-brand-orange/40 hover:bg-brand-orange/10 transition px-2.5 py-1.5 rounded">
+              {{ r.linkLabel || 'Voir l\'application' }}
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+            </NuxtLink>
+            <a v-else-if="r.link" :href="r.link" target="_blank" rel="noopener"
               class="group mt-3 inline-flex items-center gap-1.5 self-start font-mono text-[11px] uppercase tracking-wider text-brand-orange-deep border border-brand-orange/40 hover:bg-brand-orange/10 transition px-2.5 py-1.5 rounded">
               {{ r.linkLabel || 'Voir l\'application' }}
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
@@ -410,7 +434,7 @@ const references = [
   { dom: 'Outil numérique', ter: 'France entière', type: 'Accès public', year: '2026', palette: ['#EBF2F5', '#ABC0D5', '#375F91'],
     title: 'Météo des massifs forestiers',
     desc: 'Application de visualisation de la météo des massifs forestiers partout en France, pour anticiper le risque incendie au quotidien.',
-    link: 'https://massifs.pyrovigil.fr/', linkLabel: 'Ouvrir l\'application' },
+    interne: '/massifs', linkLabel: 'Ouvrir l\'application' },
   { dom: 'Étude OLD', ter: 'Var · B.-du-Rhône', type: 'Collectivités', year: '2025–2026', palette: ['#EDF6ED', '#AFC0AF', '#376436'],
     title: 'Plans communaux OLD — Artigues & Mallemort',
     desc: "Études réglementaires et plans de zonage des obligations légales de débroussaillement à l'échelle communale, avec cartographie parcellaire interactive." },
@@ -425,6 +449,9 @@ const publics = [
     sub: 'Communes, EPCI & Départements',
     desc: "Pilotez OLD, PIDAF, PAC, PPRIF, RDDECI et « Défendabilité » à l'échelle de votre territoire. Anticipez la mise aux normes des voies d'accès et formez vos équipes techniques, urbanisme et police municipale.",
     tags: 'Plan communal OLD · formation',
+    besoins: ['Savoir précisément qui doit débroussailler quoi, parcelle par parcelle', 'Suivre et relancer les propriétaires avec une trace claire', 'Mettre aux normes pistes et voies d\'accès (servitudes DFCI)'],
+    offres: [{ t: 'Plan communal de gestion des OLD avec PyrOLD', to: '/pyrold' }, { t: 'Servitudes DFCI', to: '/prestations#domaine-3' }, { t: 'Formation des équipes techniques, urbanisme et police municipale', to: '/formations#catalogue' }],
+    cta: { label: 'Demander une démo de PyrOLD', to: '/contact' },
     img: 'Garrigue provençale',
   },
   {
@@ -432,6 +459,9 @@ const publics = [
     sub: 'Gestionnaires de sites complexes',
     desc: 'Syndics, ASL, ASA, AFUL, campings, PRL, parcs de loisirs, bailleurs sociaux, gestionnaires de lignes électriques (basse, moyenne et haute tension), gestionnaires de réseau routier, exploitants de towercos, parcs photovoltaïques ou éoliens : sécurisez vos sites avec une approche multi-volets — OLD, « Défendabilité », environnement, paysage.',
     tags: 'Études complexes · DFCI · appui MOA',
+    besoins: ['Mettre en conformité un parc de sites (OLD, « Défendabilité »)', 'Disposer d\'une analyse solide, y compris contradictoire', 'Piloter les travaux et les prestataires'],
+    offres: [{ t: 'OLD des opérateurs de réseaux & grands comptes', to: '/prestations#domaine-4' }, { t: 'Assistance à maîtrise d\'ouvrage — travaux OLD', to: '/prestations#domaine-5' }, { t: '« Défendabilité » & plans d\'évacuation des domaines et ERP', to: '/prestations#domaine-8' }],
+    cta: { label: 'Voir nos prestations', to: '/prestations#domaine-4' },
     img: "Panache de fumée d'un feu de forêt",
   },
   {
@@ -439,6 +469,9 @@ const publics = [
     sub: 'Paysagistes, élagueurs, ETF',
     desc: "Formez-vous aux OLD (Qualiopi, e-learning ou présentiel), certifiez-vous ProCertif et rejoignez le Réseau PYROVIGIL : annuaire client, appui technique et juridique permanent, contrat d'apporteur d'affaires.",
     tags: 'Formations métier · réseau',
+    besoins: ['Maîtriser la réglementation OLD pour conseiller vos clients', 'Faire reconnaître votre compétence (ProCertif)', 'Trouver des chantiers et un appui technique et juridique'],
+    offres: [{ t: 'Formations OLD Qualiopi, en e-learning ou en présentiel', to: '/formations#catalogue' }, { t: 'Réseau PYROVIGIL : annuaire client et appui permanent', to: '/reseau#candidater' }],
+    cta: { label: 'Rejoindre le Réseau', to: '/reseau#candidater' },
     img: '',
   },
   {
@@ -446,6 +479,9 @@ const publics = [
     sub: 'Propriétaires & porteurs de projet',
     desc: "L'OLD protège les personnes, les biens — et la valeur de votre patrimoine : un bien en zonage rouge d'un PPRIF peut perdre une part très importante de sa valeur et se voir interdire extension ou reconstruction, sauf à satisfaire à sa « Défendabilité » réglementaire.",
     tags: 'Étude OLD · diagnostic avant achat',
+    besoins: ['Comprendre ce que la loi exige sur votre terrain', 'Sécuriser un achat, une extension ou une reconstruction', 'Savoir par où commencer, et avec qui'],
+    offres: [{ t: 'Kit OLD pour savoir quoi débroussailler', to: '/prestations#kit-old' }, { t: 'Diagnostic avant achat', to: '/prestations#domaine-1' }, { t: 'Étude de « Défendabilité » pour votre permis de construire', to: '/prestations#domaine-1' }],
+    cta: { label: 'Parler de votre projet', to: '/contact' },
     img: "Boisement en lisière d'habitations",
   },
 ]

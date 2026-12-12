@@ -9,8 +9,8 @@
       <div class="container-x">
         <SectionHeader eyebrow="Nos expertises" title="Huit domaines d'intervention" />
         <div class="space-y-12 lg:space-y-24 mt-4">
-          <article v-for="(f, i) in fiches" :key="f.titre" v-reveal
-            class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <article v-for="(f, i) in fiches" :id="'domaine-' + (i + 1)" :key="f.titre" v-reveal
+            class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start scroll-mt-28">
 
             <!-- Illustration : viewer LiDAR / image / placeholder carte à intégrer -->
             <div class="lg:col-span-5" :class="i % 2 === 1 ? 'lg:order-2' : ''">
@@ -88,7 +88,7 @@
     </section>
 
     <!-- Produit — Kit OLD -->
-    <section class="section">
+    <section id="kit-old" class="section scroll-mt-24">
       <div class="container-x grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div class="lg:col-span-5" v-reveal>
           <p class="eyebrow mb-3">— Produit</p>

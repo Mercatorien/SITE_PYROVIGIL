@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHero eyebrow="Notre équipe"
+    <PageHero eyebrow="Notre équipe" idx="06"
       title="Un bureau d'études à taille humaine, spécialiste du feu de forêt"
       intro="PyroVigil met la donnée et l'expertise au service de la protection des territoires et de leurs habitants." />
 
@@ -62,11 +62,17 @@
                   « {{ m.citation }} »
                 </blockquote>
 
-                <a v-if="m.cv" :href="asset(m.cv)" target="_blank" rel="noopener"
-                  class="btn btn-ghost mt-6 text-sm">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                  Télécharger le CV
-                </a>
+                <div v-if="m.cv || m.liens" class="mt-6 flex flex-wrap gap-3">
+                  <a v-if="m.cv" :href="asset(m.cv)" target="_blank" rel="noopener" class="btn btn-ghost text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                    Télécharger le CV
+                  </a>
+                  <a v-for="l in m.liens" :key="l.href" :href="l.href" target="_blank" rel="noopener" class="btn btn-ghost text-sm">
+                    <svg v-if="l.type === 'linkedin'" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                    <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    {{ l.label }}
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -125,6 +131,7 @@ const groupes = reactive([
         slug: 'patrick-jeannot',
         cv: '/cv/patrick-jeannot.pdf',
         nom: 'Patrick Jeannot',
+        liens: [{ type: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/patrick-jeannot-2867055b/' }],
         role: 'Directeur Général · Expert DFCI',
         bio: [
           "Ancien cadre technique forestier et officier assermenté de l'ONF (1980-2024).",
@@ -155,6 +162,7 @@ const groupes = reactive([
         slug: 'nicolas-massot',
         cv: '/cv/nicolas-massot.pdf',
         nom: 'Nicolas Massot',
+        liens: [{ type: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/nicolas-massot/' }],
         role: 'Directeur R&D · Ingénieur géomaticien',
         bio: [
           "Architecte de la suite d'outils PyroVigil et de la méthode de calcul et de priorisation des OLD.",
@@ -180,6 +188,7 @@ const groupes = reactive([
       {
         slug: 'jordan-valenza',
         nom: 'Jordan Valenza',
+        liens: [{ type: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/jordan-valenza-99bbb9250/' }, { label: 'Forest Keeper', href: 'https://www.forest-keeper.fr/' }],
         role: 'Directeur de Forest Keeper · Maîtrise d\'œuvre des OLD',
         bio: [
           "Associé de PyroVigil, il pilote la maîtrise d'œuvre des travaux de débroussaillement réglementaire (OLD).",

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PageHero eyebrow="Expertise & Références"
+    <PageHero eyebrow="Expertise & Références" idx="05"
       title="Ce que nous avons fait, et où"
       intro="Des réalisations réelles, des pistes DFCI du Golfe de Saint-Tropez au domaine de Pont Royal : servitudes, plans communaux OLD, « Défendabilité » et permis refusés qu'il a fallu défendre." />
 

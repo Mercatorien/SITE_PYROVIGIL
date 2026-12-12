@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Intro -->
-    <section class="section pb-4 sm:pb-6">
+    <section class="section !pt-10 sm:!pt-12 !pb-8 sm:!pb-10">
       <div class="container-x max-w-3xl" v-reveal>
         <p class="mb-12 pl-5 border-l-2 border-brand-orange text-lg sm:text-xl leading-relaxed text-brand-dark">
           Pour une collectivité, gérer les OLD sur des milliers de parcelles n'est pas simple ! En moyenne, les communes possèdent <strong class="text-brand-orange-deep">{{ parcellesParCommune }}</strong> parcelles : autant de propriétaires à identifier, informer et relancer.
@@ -17,10 +17,16 @@
 
     <!-- Navigation sticky des modules -->
     <nav class="sticky top-16 sm:top-20 lg:top-24 z-30 bg-white/85 backdrop-blur border-y border-brand-dark/10 relative">
-      <!-- dégradés : indiquent que la barre défile sur petit écran -->
-      <span class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" aria-hidden="true"></span>
-      <div ref="navEl" class="container-x flex gap-1.5 overflow-x-auto no-scrollbar py-3 scroll-smooth">
+      <!-- flèches + dégradés : visibles seulement quand la barre déborde, à toutes les largeurs -->
+      <button v-show="canLeft" type="button" aria-label="Modules précédents" @click="scrollBar(-1)"
+        class="absolute inset-y-0 left-0 z-10 w-12 flex items-center justify-start pl-2 bg-gradient-to-r from-white via-white/90 to-transparent text-brand-orange-deep">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button v-show="canRight" type="button" aria-label="Modules suivants" @click="scrollBar(1)"
+        class="absolute inset-y-0 right-0 z-10 w-14 flex items-center justify-end pr-2 bg-gradient-to-l from-white via-white/90 to-transparent text-brand-orange-deep">
+        <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div ref="navEl" class="container-x flex gap-1.5 overflow-x-auto no-scrollbar py-3 scroll-smooth" @scroll.passive="majBarre">
         <button v-for="m in nav" :key="m.id" type="button" :data-nav="m.id" @click="scrollTo(m.id)"
           class="flex-none px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider transition whitespace-nowrap"
           :class="active === m.id ? 'bg-brand-orange text-white' : 'text-brand-mid hover:text-brand-dark hover:bg-brand-cream'">
@@ -377,6 +383,13 @@
               <img :src="asset('/img/pyrold-photo-terrain-mobile.webp')" alt="PyrOLD sur smartphone : la fiche d'une photo terrain géolocalisée"
                 loading="lazy" decoding="async" class="w-full block" />
             </div>
+            <!-- Liaison téléphone → cloud → ordinateur : la photo est synchronisée en temps réel -->
+            <div class="hidden sm:flex flex-none w-[4.5rem] lg:w-20 flex-col items-center text-center text-brand-orange-deep" aria-label="La photo est envoyée sur le cloud et retrouvée en temps réel sur l'ordinateur">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.6-7.96A5.5 5.5 0 0117 8.5a4.75 4.75 0 01.5 9.5H7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0 0l-1.8 1.8M12 12l1.8 1.8"/></svg>
+              <svg class="w-full h-5 mt-1" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-dasharray="3 5" d="M2 10h62"/><path stroke-linecap="round" stroke-linejoin="round" d="M60 3l12 7-12 7"/></svg>
+              <span class="mt-1.5 font-mono text-[10px] uppercase tracking-wider leading-tight">Envoyée sur le cloud</span>
+              <span class="mt-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider leading-tight text-brand-mid"><span class="relative flex w-1.5 h-1.5"><span class="absolute inset-0 rounded-full bg-brand-orange animate-ping opacity-60"></span><span class="relative w-1.5 h-1.5 rounded-full bg-brand-orange"></span></span>temps réel</span>
+            </div>
             <div class="hidden sm:block min-w-0 flex-1 rounded-lg border border-brand-dark/15 shadow-xl bg-white overflow-hidden">
               <div class="chrome"><span></span><span></span><span></span><span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span></div>
               <img :src="asset('/img/pyrold-photo-terrain.webp')" alt="PyrOLD sur ordinateur : une photo terrain géolocalisée sur la carte, avec sa date, son auteur et son commentaire"
@@ -581,6 +594,7 @@ const photos = {
 }
 const citoyen = {
   points: [
+    'Outil de communication pour la commune : vous montrez à vos administrés que la mairie s\'occupe de la protection de ses habitants.',
     'Chaque propriétaire accède aux OLD de sa parcelle sans créer de compte : en scannant le QR code de sa fiche, par un lien direct, ou en cherchant son adresse via le mode citoyen.',
     'Il voit ses obligations, la zone concernée, le zonage et les routes alentour, dans une version claire du mode Parcelle.',
     'Une parcelle sans OLD le dit explicitement, pour éviter les inquiétudes inutiles.',
@@ -688,16 +702,15 @@ const dashScrolled = ref(false)
 
 // Donut + compteurs Velaux
 const circ = 2 * Math.PI * 52
-const targets = { gen: 2378, imp: 5674, old: 931.69, routes: 364.26, lignes: 15.74 }
+const targets = { gen: 2380, imp: 5670, old: 932, routes: 364, lignes: 16 }
 const c = reactive({ gen: 0, imp: 0, old: 0, routes: 0, lignes: 0 })
 const nb = (n) => Math.round(n).toLocaleString('fr-FR')
-const nb2 = (n) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const velauxStats = computed(() => [
   { value: nb(c.gen), label: 'parcelles génératrices' },
   { value: nb(c.imp), label: 'parcelles impactées' },
-  { value: nb2(c.old) + ' ha', label: 'surface OLD totale' },
-  { value: nb2(c.routes) + ' ha', label: 'OLD routes' },
-  { value: nb2(c.lignes) + ' ha', label: 'OLD lignes élec.' },
+  { value: nb(c.old) + ' ha', label: 'surface OLD totale' },
+  { value: nb(c.routes) + ' ha', label: 'OLD routes' },
+  { value: nb(c.lignes) + ' ha', label: 'OLD lignes élec.' },
   { value: '+70 %', label: 'de la commune débroussaillée ·\naugmentation de la « Défendabilité »' },
 ])
 
@@ -708,6 +721,18 @@ function scrollTo(id) {
 
 const active = ref('carte')
 const navEl = ref(null)
+const canLeft = ref(false)
+const canRight = ref(false)
+function majBarre() {
+  const b = navEl.value
+  if (!b) return
+  canLeft.value = b.scrollLeft > 8
+  canRight.value = b.scrollLeft + b.clientWidth < b.scrollWidth - 8
+}
+function scrollBar(dir) {
+  const b = navEl.value
+  if (b) b.scrollBy({ left: dir * b.clientWidth * 0.6, behavior: 'smooth' })
+}
 // La pastille du module affiché reste visible dans la barre (utile sur petit écran)
 watch(active, (id) => {
   const bar = navEl.value, btn = bar && bar.querySelector(`[data-nav="${id}"]`)
@@ -727,6 +752,8 @@ function runCounters() {
   requestAnimationFrame(step)
 }
 onMounted(() => {
+  majBarre()
+  window.addEventListener('resize', majBarre)
   io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting && nav.some(n => n.id === e.target.id)) active.value = e.target.id })
   }, { rootMargin: '-45% 0px -50% 0px' })
@@ -737,7 +764,7 @@ onMounted(() => {
     co.observe(vx)
   }
 })
-onBeforeUnmount(() => { io && io.disconnect() })
+onBeforeUnmount(() => { io && io.disconnect(); window.removeEventListener('resize', majBarre) })
 </script>
 
 <style scoped>
