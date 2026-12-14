@@ -7,14 +7,15 @@
         <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
         <span class="ml-3 font-mono text-[10px] text-white/40">pyrold.fr</span>
       </div>
+      <!-- Titre de l'écran : au-dessus de l'image, en texte foncé lisible -->
+      <div class="min-h-[2.75rem] flex items-center px-4 py-2 bg-white border-b border-brand-dark/10">
+        <p class="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-brand-dark leading-snug">{{ slides[current].label }}</p>
+      </div>
       <div class="relative bg-brand-cream select-none cursor-grab active:cursor-grabbing touch-pan-y" :class="aspect" @pointerdown="down" @pointerup="up" @pointercancel="startX = null" @dragstart.prevent>
         <img v-for="(s, i) in slides" :key="s.src" :src="asset(s.src)" :alt="s.alt || s.label"
           loading="lazy" decoding="async"
           class="absolute inset-0 w-full h-full transition-opacity duration-700"
           :class="[i === current ? 'opacity-100' : 'opacity-0', contain ? 'object-contain' : 'object-cover']" />
-        <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-brand-dark/70 to-transparent">
-          <p class="font-mono text-[11px] uppercase tracking-wider text-white">{{ slides[current].label }}</p>
-        </div>
       </div>
     </div>
 
