@@ -1,12 +1,12 @@
 <template>
   <div>
-    <PageHero eyebrow="PyrOLD.fr — notre plateforme" idx="03"
+    <PageHero eyebrow="PyrOLD.fr — notre plateforme" idx="03" fullscreen
       title="Piloter les obligations de débroussaillement de votre territoire, parcelle par parcelle"
       intro="L'application de gestion et de pilotage des OLD, de la parcelle à l'échelle intercommunale. Notre cartographie suit la méthode la plus conforme aux textes réglementaires.">
       <!-- Relief (courbes de niveau) en fond à droite, estompé vers la gauche -->
       <template #bg>
         <img :src="asset('/img/courbes-niveau.webp')" alt="" aria-hidden="true"
-          class="hero-contours hidden lg:block pointer-events-none select-none absolute inset-y-0 right-0 z-0 h-full w-[52%] object-cover object-right" />
+          class="hero-contours hidden md:block pointer-events-none select-none absolute inset-y-0 right-0 z-0 h-full w-[52%] object-cover object-right" />
       </template>
       <!-- Cône de propagation du feu sur relief (animation) -->
       <template #visual>

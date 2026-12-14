@@ -25,9 +25,9 @@
 
     <!-- Cône de propagation, découpé par la zone débroussaillée -->
     <g mask="url(#protectMask)">
-      <path class="cone" style="animation-delay:.95s"  d="M 120,320 L 200,73 A 260,260 0 0 1 350,198 Z" fill="url(#coneGrad)" />
-      <path class="cone" style="animation-delay:1.05s" d="M 120,320 L 172,158 A 170,170 0 0 1 270,240 Z" fill="#E8651A" opacity="0.15" />
-      <path class="cone" style="animation-delay:1.15s" d="M 120,320 L 148,234 A 90,90 0 0 1 199,278 Z"  fill="#E8651A" opacity="0.2" />
+      <path class="cone" style="animation-delay:1.75s"  d="M 120,320 L 200,73 A 260,260 0 0 1 350,198 Z" fill="url(#coneGrad)" />
+      <path class="cone" style="animation-delay:1.85s" d="M 120,320 L 172,158 A 170,170 0 0 1 270,240 Z" fill="#E8651A" opacity="0.15" />
+      <path class="cone" style="animation-delay:1.95s" d="M 120,320 L 148,234 A 90,90 0 0 1 199,278 Z"  fill="#E8651A" opacity="0.2" />
     </g>
 
     <!-- Axe de propagation, arrêté au bord de la zone protégée -->
@@ -84,17 +84,17 @@
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: drawAxis .6s ease-out both;
-    animation-delay: 1.3s;
+    animation-delay: 2.1s;
   }
-  .arrowhead { animation: fadeIn .4s ease-out both; animation-delay: 1.8s; }
-  .spark     { animation: spark .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .8s; }
-  /* Réponse PyroVigil : l'enjeu apparaît, puis le débroussaillement repousse le feu */
-  .house        { animation: popHouse .55s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 1.9s; }
+  .arrowhead { animation: fadeIn .4s ease-out both; animation-delay: 2.6s; }
+  .spark     { animation: spark .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 1.6s; }
+  /* Ordre : l'enjeu et son OLD verte d'abord (0.2 → 1.65 s), puis le cône de propagation (dès 1.6 s), qui ne pénètre pas dans l'OLD */
+  .house        { animation: popHouse .55s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .2s; }
   /* Le débroussaillement se propage : trou du masque + remplissage vert grandissent ensemble */
-  .protect-hole { animation: openHole .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 2.1s; }
-  .protect-zone { animation: openHole .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 2.1s; }
-  /* Le contour vert ne se trace QU'APRÈS la fin de la propagation (2.1 + 0.65 = 2.75 s) */
-  .protect-ring { animation: drawRing .6s ease-out both; animation-delay: 2.75s; }
+  .protect-hole { animation: openHole .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .4s; }
+  .protect-zone { animation: openHole .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .4s; }
+  /* Le contour vert ne se trace QU'APRÈS l'ouverture de la zone (0.4 + 0.65 = 1.05 s) */
+  .protect-ring { animation: drawRing .6s ease-out both; animation-delay: 1.05s; }
 }
 
 @keyframes popHouse { from { opacity: 0; transform: scale(.35) } to { opacity: 1; transform: scale(1) } }
